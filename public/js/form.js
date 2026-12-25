@@ -17,11 +17,55 @@ const PHONE_RULES = {
     '+81': { min: 9, max: 10, label: '9–10 digits for Japan (+81)' }
 };
 
+// Storage availability gate. The site always loads normally, but submissions
+// are disabled (with a clear notice) until permanent storage is configured.
+let storageEnabled = true;
+
+const REPORT_DISABLED_MESSAGE =
+    'Report generation is temporarily unavailable while we finish setting up secure, ' +
+    'permanent storage. The site is fully viewable, and this feature will be enabled shortly.';
+const CONTACT_DISABLED_MESSAGE =
+    'Our contact form is temporarily unavailable while we finish setting up secure, ' +
+    'permanent storage. Please try again shortly.';
+
 document.addEventListener('DOMContentLoaded', () => {
     initSavedReportBanner();
     initAstrologyForm();
     initContactForm();
+    checkStorageStatus();
 });
+
+// Ask the server whether permanent storage is configured and, if not, clearly
+// disable the submission forms so visitors are never left with a broken form.
+async function checkStorageStatus() {
+    try {
+        const response = await fetch('/api/health');
+        if (!response.ok) return;
+        const data = await response.json();
+        if (data && data.storage && data.storage.enabled === false) {
+            storageEnabled = false;
+            disableFormForStorage('submitReportBtn', 'formAlert', REPORT_DISABLED_MESSAGE);
+            disableFormForStorage('contactSubmitBtn', 'contactAlert', CONTACT_DISABLED_MESSAGE);
+        }
+    } catch {
+        // If the health check is unreachable, leave the forms untouched.
+    }
+}
+
+function disableFormForStorage(buttonId, alertId, message) {
+    const btn = document.getElementById(buttonId);
+    if (btn) {
+        btn.disabled = true;
+        const label = btn.querySelector('.btn-label');
+        if (label) label.textContent = 'Temporarily Unavailable';
+    }
+    const alertEl = document.getElementById(alertId);
+    if (alertEl) {
+        alertEl.textContent = message;
+        alertEl.className = 'form-alert is-info';
+        alertEl.hidden = false;
+    }
+}
 
 // Show returning user banner ONLY if localStorage holds a reportRef token
 // (We intentionally never store email, phone, or birth details in localStorage.)
@@ -54,8 +98,9 @@ function setFieldError(inputEl, errorEl, message) {
 
 function showAlert(alertEl, type, message) {
     if (!alertEl) return;
+    const variant = type === 'success' ? 'is-success' : type === 'info' ? 'is-info' : 'is-error';
     alertEl.textContent = message;
-    alertEl.className = `form-alert ${type === 'success' ? 'is-success' : 'is-error'}`;
+    alertEl.className = `form-alert ${variant}`;
     alertEl.hidden = false;
 }
 
@@ -114,6 +159,11 @@ function initAstrologyForm() {
     form.addEventListener('submit', async (event) => {
         event.preventDefault();
         if (isSubmitting) return;
+
+        if (!storageEnabled) {
+            showAlert(alertEl, 'info', REPORT_DISABLED_MESSAGE);
+            return;
+        }
 
         clearAlert(alertEl);
 
@@ -338,6 +388,11 @@ function initContactForm() {
     form.addEventListener('submit', async (event) => {
         event.preventDefault();
         if (isSubmitting) return;
+
+        if (!storageEnabled) {
+            showAlert(alertEl, 'info', CONTACT_DISABLED_MESSAGE);
+            return;
+        }
 
         clearAlert(alertEl);
 

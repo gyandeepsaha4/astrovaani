@@ -11,6 +11,7 @@ AstroVaani is a responsive, dark-cosmic astrology web application built with **H
 - **Hero Celestial Sphere**: Custom vector constellation sphere with orbital rings, zodiac glyphs, twinkling starfield canvas, and subtle floating animation.
 - **Free Astrology Report Form**: Full client-side and server-side validation, country-code phone validation, past-date enforcement, conditional "Other" reason field, consent checkbox, and duplicate-submission guard.
 - **One-Time Free Report Enforcement**: Tracks claimed emails privately in **Supabase Postgres** (production) or a local JSON file (development). Never exposes existing reports merely by entering an email address.
+- **Graceful Without Storage**: If Supabase is not configured on a production deploy, the site still loads fully while report and contact submissions are clearly disabled until permanent storage is set up.
 - **Returning Report Access**: Stores only a random `reportRef` token in `localStorage` so returning visitors on the same browser can reopen their report safely without storing personal contact details in the browser.
 - **Sample Personalized Report Page**: Printable report displaying Western zodiac sun sign, traits, lucky colour/number, career & relationship tendencies, reason-specific guidance, and clear sample disclaimers.
 - **Contact Form & FAQ Accordion**: Private contact storage (Supabase or local JSON) and smooth accessible accordion.
@@ -25,7 +26,7 @@ AstroVaani/
 ├── api/
 │   └── index.js            # Vercel serverless entry (re-exports the Express app)
 ├── lib/
-│   └── storage.js          # Storage layer: Supabase (prod) or local JSON (dev)
+│   └── storage.js          # Storage layer: Supabase (prod), JSON (dev), or disabled (none)
 ├── public/
 │   ├── index.html          # Main landing page & report request form
 │   ├── report.html         # Personalized sample astrology report page
@@ -87,7 +88,7 @@ npm start
 
 | Method | Endpoint | Description |
 | --- | --- | --- |
-| `GET` | `/api/health` | Simple server health check |
+| `GET` | `/api/health` | Health check; also reports whether persistent storage is configured (`storage.mode`, `storage.enabled`) |
 | `POST` | `/api/generate-report` | Validates birth details, enforces one report per email, saves privately, and returns `reportRef` + sample report |
 | `GET` | `/api/report/:reportRef` | Retrieves a saved report strictly via its random 32-char hex token (never exposes raw phone/email) |
 | `POST` | `/api/contact` | Validates and stores contact form messages privately |
@@ -96,12 +97,17 @@ npm start
 
 ## Storage
 
-Submissions are stored through a single storage layer (`lib/storage.js`):
+Submissions are stored through a single storage layer (`lib/storage.js`), which picks a mode from the environment:
 
-- **Production (Vercel)**: Supabase Postgres. Used automatically when `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` are present in the environment.
-- **Local development**: If those variables are not set, the app transparently falls back to the original private JSON files (`data/reports.json`, `data/contacts.json`), so `npm run dev` keeps working with no configuration.
+| Mode | When it is used | Behaviour |
+| --- | --- | --- |
+| `supabase` | `SUPABASE_URL` **and** `SUPABASE_SERVICE_ROLE_KEY` are set | Persists to Supabase Postgres (production). |
+| `file` | No credentials, and **not** running in production | Persists to the private JSON files `data/reports.json` / `data/contacts.json` (local development). |
+| `none` | No credentials, and `NODE_ENV=production` (e.g. a Vercel deploy before Supabase is wired up) | The site loads normally, but the report and contact forms are disabled and write requests return **HTTP 503**. |
 
-The Supabase service-role key is a **server-only secret**. It is read from the environment on the server and is never sent to the browser or committed to Git.
+- **No startup disk access**: nothing is written to the filesystem at boot, so an unconfigured deploy never hits the read-only `/var/task` filesystem. Local JSON files are only touched lazily, on the first write, and only in `file` mode.
+- **Graceful without credentials**: on Vercel, if Supabase is not configured the page still renders fully; the frontend reads `GET /api/health`, disables the submit buttons, and shows a clear "temporarily unavailable" notice until permanent storage is set up.
+- **Never send secrets to the browser**: the Supabase service-role key is a **server-only secret**, read from the environment on the server and never exposed to the frontend or committed to Git.
 
 ---
 
@@ -129,8 +135,10 @@ The Supabase service-role key is a **server-only secret**. It is read from the e
    - `SUPABASE_SERVICE_ROLE_KEY`
 5. Click **Deploy**. Vercel routes every request to the Express app via `api/index.js`.
 
+> **Deploying before Supabase is ready?** That is fine. In `none` mode the site still loads normally; `/api/health` reports `storage.enabled: false`, and the report/contact buttons are disabled with a clear notice. Add the two environment variables at any time and redeploy to switch the forms on.
+
 ### 4. Verify
-- Open `https://<your-app>.vercel.app/api/health` → should return `{"status":"ok","app":"AstroVaani"}`.
+- Open `https://<your-app>.vercel.app/api/health` → returns `{"status":"ok","app":"AstroVaani","storage":{"mode":"supabase","enabled":true}}` once credentials are configured (or `"mode":"none","enabled":false` before then).
 - Submit the report form and confirm the record appears in the Supabase **Table Editor → reports** table.
 - Re-submitting the same email should return `409` ("already claimed").
 

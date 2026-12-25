@@ -154,14 +154,35 @@ function buildPublicReport(record) {
     };
 }
 
-// Health check endpoint
+// Health check endpoint (also tells the frontend whether storage is configured)
 app.get('/api/health', (req, res) => {
-    res.json({ status: 'ok', app: 'AstroVaani' });
+    res.json({
+        status: 'ok',
+        app: 'AstroVaani',
+        storage: {
+            mode: storage.mode,
+            enabled: storage.isEnabled
+        }
+    });
 });
+
+// Shared response for write endpoints when persistent storage is not configured.
+const STORAGE_UNAVAILABLE_MESSAGE =
+    'Report generation is temporarily unavailable while we finish setting up secure, ' +
+    'permanent storage. The site is fully viewable, and this feature will be enabled shortly.';
 
 // POST /api/generate-report
 // Validates user details, enforces one-time free report per email, and stores submission privately.
 app.post('/api/generate-report', async (req, res) => {
+    // Permanent storage not configured: the site still loads, but reports are disabled.
+    if (!storage.isEnabled) {
+        return res.status(503).json({
+            success: false,
+            code: 'STORAGE_UNAVAILABLE',
+            message: STORAGE_UNAVAILABLE_MESSAGE
+        });
+    }
+
     const body = req.body || {};
 
     const fullName = sanitizeText(body.fullName, 100);
@@ -340,6 +361,17 @@ app.get('/api/report/:reportRef', async (req, res) => {
 // POST /api/contact
 // Validates and stores contact form messages privately.
 app.post('/api/contact', async (req, res) => {
+    // Permanent storage not configured: the site still loads, but messages can't be saved.
+    if (!storage.isEnabled) {
+        return res.status(503).json({
+            success: false,
+            code: 'STORAGE_UNAVAILABLE',
+            message:
+                'Our contact form is temporarily unavailable while we finish setting up ' +
+                'secure, permanent storage. Please try again shortly.'
+        });
+    }
+
     const body = req.body || {};
 
     const name = sanitizeText(body.name, 100);

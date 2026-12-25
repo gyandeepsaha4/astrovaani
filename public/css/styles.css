@@ -939,6 +939,12 @@ input[type="time"]::-webkit-calendar-picker-indicator {
     color: #C4E7D3;
 }
 
+.form-alert.is-info {
+    background-color: rgba(198, 166, 91, 0.12);
+    border-color: rgba(198, 166, 91, 0.5);
+    color: #E5C77F;
+}
+
 /* ==========================================================================
    About Us Section
    ========================================================================== */
