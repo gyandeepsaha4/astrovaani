@@ -1,0 +1,269 @@
+{
+  "zodiacSigns": [
+    {
+      "id": "aries",
+      "name": "Aries",
+      "symbol": "♈",
+      "dateRange": "March 21 – April 19",
+      "element": "Fire",
+      "rulingPlanet": "Mars",
+      "luckyColour": "Champagne Gold & Warm Ivory",
+      "luckyNumber": 9,
+      "personalityTraits": [
+        "Courageous",
+        "Independent",
+        "Decisive",
+        "Energetic",
+        "Pioneering"
+      ],
+      "personalitySummary": "You possess a natural spark of initiative and prefer leading from the front rather than waiting for direction. Challenges tend to awaken your focus, and your honest, direct spirit draws people who value authenticity and momentum.",
+      "careerTendencies": "You thrive in fast-moving environments that reward autonomy, problem-solving, and visible results. Roles in leadership, entrepreneurship, technology, engineering, strategy, or project launches allow your decisive nature to shine. Cultivating patience with long-term processes turns your raw drive into lasting achievement.",
+      "relationshipTendencies": "In love and friendship, you are expressive, loyal, and protective. You appreciate partners who match your enthusiasm while giving you room to pursue personal goals. Practicing mindful listening and slowing down during disagreements helps deepen emotional harmony.",
+      "generalInterpretation": "This sample reading highlights a period suited to channeling bold ideas into structured action. Rather than scattering your energy across many starts, choose one meaningful priority and give it steady weekly attention. Your natural resilience supports clear progress when paired with calm planning."
+    },
+    {
+      "id": "taurus",
+      "name": "Taurus",
+      "symbol": "♉",
+      "dateRange": "April 20 – May 20",
+      "element": "Earth",
+      "rulingPlanet": "Venus",
+      "luckyColour": "Deep Midnight Blue & Soft Cream",
+      "luckyNumber": 6,
+      "personalityTraits": [
+        "Grounded",
+        "Patient",
+        "Reliable",
+        "Artistic",
+        "Determined"
+      ],
+      "personalitySummary": "You carry a calm, reassuring presence and value stability, quality, and sincere effort. Once you commit to a goal or a person, your quiet perseverance carries you much further than fleeting bursts of speed.",
+      "careerTendencies": "Steady growth and tangible outcomes motivate your best work. Fields connected to finance, design, architecture, management, hospitality, wellness, or operations suit your eye for detail and appreciation for craftsmanship. Balancing security with calculated adaptability keeps new doors open.",
+      "relationshipTendencies": "Trust, consistency, and thoughtful gestures matter deeply to you. You express affection through presence and dependability rather than grand speeches. Staying open to gentle change ensures your closest relationships continue to grow alongside you.",
+      "generalInterpretation": "This sample reading encourages honoring your natural pace while welcoming constructive refinement. Building small, repeatable routines around wealth, learning, or wellbeing produces gratifying results over time. Your steadiness is an anchor for both yourself and those around you."
+    },
+    {
+      "id": "gemini",
+      "name": "Gemini",
+      "symbol": "♊",
+      "dateRange": "May 21 – June 20",
+      "element": "Air",
+      "rulingPlanet": "Mercury",
+      "luckyColour": "Celestial Silver & Pale Gold",
+      "luckyNumber": 5,
+      "personalityTraits": [
+        "Curious",
+        "Articulate",
+        "Adaptable",
+        "Witty",
+        "Quick-thinking"
+      ],
+      "personalitySummary": "Your mind naturally connects ideas across different worlds. You learn quickly, communicate effortlessly, and bring fresh perspective to conversations that might otherwise feel routine.",
+      "careerTendencies": "Variety and intellectual engagement bring out your sharpest talents. Media, writing, software, education, consulting, marketing, research, and collaborative roles allow you to blend curiosity with communication. Structuring your focus around clear milestones helps transform ideas into finished work.",
+      "relationshipTendencies": "You feel closest to people who engage your mind and share a sense of curiosity about life. Open dialogue and lighthearted moments keep your connections vibrant. Sharing your quieter feelings honestly builds lasting emotional depth.",
+      "generalInterpretation": "This sample reading points to a favorable rhythm for learning, networking, and clarifying your voice. Because many options often compete for your attention, curating your commitments thoughtfully brings greater peace of mind and stronger outcomes."
+    },
+    {
+      "id": "cancer",
+      "name": "Cancer",
+      "symbol": "♋",
+      "dateRange": "June 21 – July 22",
+      "element": "Water",
+      "rulingPlanet": "Moon",
+      "luckyColour": "Pearl White & Moonlight Blue",
+      "luckyNumber": 2,
+      "personalityTraits": [
+        "Intuitive",
+        "Empathetic",
+        "Protective",
+        "Loyal",
+        "Thoughtful"
+      ],
+      "personalitySummary": "You perceive subtle emotional undercurrents that others often miss. Beneath a gentle or reserved exterior lies remarkable inner strength, deep devotion to loved ones, and a strong desire to create meaningful sanctuary.",
+      "careerTendencies": "You perform best when your work feels purposeful and supportive. Healthcare, counseling, education, design, hospitality, human resources, leadership with care, and creative storytelling align well with your intuition. Healthy boundaries prevent you from absorbing unnecessary workplace stress.",
+      "relationshipTendencies": "Emotional safety and sincere loyalty are central to your heart. You remember the little details that make people feel genuinely seen. Expressing your own needs clearly—rather than expecting others to guess—strengthens mutual understanding.",
+      "generalInterpretation": "This sample reading invites you to trust your intuition while staying anchored in practical facts. Nurturing your home environment, creative instincts, and rest cycles restores clarity and helps you step forward with quiet confidence."
+    },
+    {
+      "id": "leo",
+      "name": "Leo",
+      "symbol": "♌",
+      "dateRange": "July 23 – August 22",
+      "element": "Fire",
+      "rulingPlanet": "Sun",
+      "luckyColour": "Antique Gold & Obsidian Navy",
+      "luckyNumber": 1,
+      "personalityTraits": [
+        "Warm-hearted",
+        "Confident",
+        "Creative",
+        "Generous",
+        "Charismatic"
+      ],
+      "personalitySummary": "You bring natural warmth and dignity into every space you enter. Driven by pride in your craft and generosity toward the people you care about, you inspire others by leading with heart and conviction.",
+      "careerTendencies": "Visible leadership, creative direction, public communication, management, entrepreneurship, and mentorship allow your confidence to flourish. You excel when given ownership over quality and vision. Welcoming diverse viewpoints elevates your leadership even further.",
+      "relationshipTendencies": "You love wholeheartedly and appreciate mutual admiration, loyalty, and shared joy. Celebrations, thoughtful recognition, and honest respect keep your relationships radiant. Making room for quiet vulnerability brings deeper closeness.",
+      "generalInterpretation": "This sample reading emphasizes stepping into your strengths with calm authenticity rather than seeking external validation. Consistent dedication to a craft or vision you truly care about naturally draws recognition and fulfilling alliances."
+    },
+    {
+      "id": "virgo",
+      "name": "Virgo",
+      "symbol": "♍",
+      "dateRange": "August 23 – September 22",
+      "element": "Earth",
+      "rulingPlanet": "Mercury",
+      "luckyColour": "Slate Blue & Sand Gold",
+      "luckyNumber": 5,
+      "personalityTraits": [
+        "Analytical",
+        "Conscientious",
+        "Practical",
+        "Observant",
+        "Dedicated"
+      ],
+      "personalitySummary": "You possess a rare talent for bringing clarity and elegance to complex situations. Your eye for detail is paired with a sincere desire to be genuinely useful and to continuously refine both your work and your understanding.",
+      "careerTendencies": "Precision, systems thinking, and integrity make you invaluable in analytics, engineering, healthcare, research, writing, finance, operations, and quality leadership. Letting go of unnecessary perfectionism frees you to ship impactful work sooner.",
+      "relationshipTendencies": "You show love through quiet acts of service, thoughtful advice, and steady reliability. Choosing kindness toward yourself and celebrating progress over perfection creates softer, more effortless harmony with those close to you.",
+      "generalInterpretation": "This sample reading highlights the power of simple, sustainable systems. Organizing your priorities thoughtfully and releasing minor worries allows your analytical gifts to serve a calmer, more confident rhythm of life."
+    },
+    {
+      "id": "libra",
+      "name": "Libra",
+      "symbol": "♎",
+      "dateRange": "September 23 – October 22",
+      "element": "Air",
+      "rulingPlanet": "Venus",
+      "luckyColour": "Champagne Ivory & Twilight Blue",
+      "luckyNumber": 6,
+      "personalityTraits": [
+        "Diplomatic",
+        "Fair-minded",
+        "Graceful",
+        "Collaborative",
+        "Aesthetic"
+      ],
+      "personalitySummary": "You naturally seek harmony, fairness, and beauty in your surroundings and relationships. Your ability to see multiple perspectives makes you a trusted mediator and an appreciative observer of art, design, and human nuance.",
+      "careerTendencies": "Collaborative environments, law, design, consulting, communications, diplomacy, branding, and client-facing strategy align gracefully with your talents. Practicing timely decision-making helps you turn balanced thinking into decisive momentum.",
+      "relationshipTendencies": "Partnership means a great deal to you, and you invest sincere care into keeping interactions respectful and refined. Speaking clearly about your personal preferences ensures harmony rests on authenticity rather than silent compromise.",
+      "generalInterpretation": "This sample reading suggests finding balance between pleasing others and honoring your own direction. Quiet reflection followed by a clear, gentle choice opens rewarding possibilities in both personal and professional spheres."
+    },
+    {
+      "id": "scorpio",
+      "name": "Scorpio",
+      "symbol": "♏",
+      "dateRange": "October 23 – November 21",
+      "element": "Water",
+      "rulingPlanet": "Mars & Pluto",
+      "luckyColour": "Midnight Indigo & Burnished Gold",
+      "luckyNumber": 8,
+      "personalityTraits": [
+        "Focused",
+        "Perceptive",
+        "Resilient",
+        "Resourceful",
+        "Depth-seeking"
+      ],
+      "personalitySummary": "You approach life with quiet intensity and a strong instinct for truth. Shallow answers rarely satisfy you; instead, your perseverance helps you uncover deeper meaning and emerge wiser from every period of transformation.",
+      "careerTendencies": "Investigation, strategy, finance, psychology, technology, medicine, research, and transformative leadership suit your concentration and composure under pressure. Channeling your determination constructively creates enduring mastery.",
+      "relationshipTendencies": "You value trust, loyalty, and genuine emotional honesty above all else. Once someone earns your confidence, your devotion runs deep. Allowing gradual openness helps trusted companions meet you with the same sincerity.",
+      "generalInterpretation": "This sample reading encourages releasing what has outlived its purpose so your energy can support meaningful renewal. When you trust your discernment while staying open to collaboration, long-term goals take powerful shape."
+    },
+    {
+      "id": "sagittarius",
+      "name": "Sagittarius",
+      "symbol": "♐",
+      "dateRange": "November 22 – December 21",
+      "element": "Fire",
+      "rulingPlanet": "Jupiter",
+      "luckyColour": "Royal Navy & Warm Gold",
+      "luckyNumber": 3,
+      "personalityTraits": [
+        "Optimistic",
+        "Philosophical",
+        "Independent",
+        "Open-minded",
+        "Adventurous"
+      ],
+      "personalitySummary": "You look toward the horizon with curiosity and a natural appetite for growth. Learning, meaningful conversations, travel, and exploring big ideas keep your spirit energized and help you inspire optimism in others.",
+      "careerTendencies": "Roles involving strategy, higher education, global collaboration, entrepreneurship, storytelling, consulting, or innovation match your broad vision. Pairing big-picture enthusiasm with grounded follow-through turns inspiration into tangible milestones.",
+      "relationshipTendencies": "You appreciate companionship built on honesty, laughter, and shared discovery. Respect for personal freedom strengthens your devotion. Remembering to pause and check in with smaller emotional details deepens your bonds.",
+      "generalInterpretation": "This sample reading reflects an expansive mindset suited for study, planning ahead, and broadening your perspective. Grounding your highest aspirations in one practical step today bridges vision and reality gracefully."
+    },
+    {
+      "id": "capricorn",
+      "name": "Capricorn",
+      "symbol": "♑",
+      "dateRange": "December 22 – January 19",
+      "element": "Earth",
+      "rulingPlanet": "Saturn",
+      "luckyColour": "Charcoal Navy & Pale Champagne",
+      "luckyNumber": 8,
+      "personalityTraits": [
+        "Disciplined",
+        "Ambitious",
+        "Strategic",
+        "Composed",
+        "Dependable"
+      ],
+      "personalitySummary": "You think in seasons rather than shortcuts. With calm pragmatism and quiet determination, you build foundations that endure, earning respect through consistency, integrity, and thoughtful execution.",
+      "careerTendencies": "Executive leadership, architecture, engineering, finance, law, operations, entrepreneurship, and long-horizon projects reward your strategic patience. Celebrating incremental milestones keeps your motivation balanced and fulfilling.",
+      "relationshipTendencies": "Your affection is steady, protective, and expressed through commitment and tangible support. Carving out unhurried time away from responsibilities allows others to enjoy the warm, witty side beneath your composed exterior.",
+      "generalInterpretation": "This sample reading highlights steady craftsmanship and wise pacing. Remember that enduring success includes rest, curiosity, and trusted support—your disciplined nature thrives best when paired with moments of lightness."
+    },
+    {
+      "id": "aquarius",
+      "name": "Aquarius",
+      "symbol": "♒",
+      "dateRange": "January 20 – February 18",
+      "element": "Air",
+      "rulingPlanet": "Saturn & Uranus",
+      "luckyColour": "Starlight Blue & Soft Silver",
+      "luckyNumber": 4,
+      "personalityTraits": [
+        "Original",
+        "Visionary",
+        "Independent",
+        "Humanitarian",
+        "Inventive"
+      ],
+      "personalitySummary": "You naturally question conventions and envision how things could work better for everyone. Your independent perspective and thoughtful ideals allow you to stay calm in times of change and imagine fresh paths forward.",
+      "careerTendencies": "Technology, science, design systems, social impact, research, strategy, community building, and innovation give your originality room to flourish. Translating visionary concepts into clear, relatable steps helps others rally around your ideas.",
+      "relationshipTendencies": "Friendship forms the heartbeat of your closest relationships. You value intellectual respect, authenticity, and breathing room. Balancing detached perspective with warm personal expression brings deeper intimacy.",
+      "generalInterpretation": "This sample reading celebrates your forward-looking spirit. Aligning your original ideas with practical collaboration allows you to create meaningful progress while staying completely true to your values."
+    },
+    {
+      "id": "pisces",
+      "name": "Pisces",
+      "symbol": "♓",
+      "dateRange": "February 19 – March 20",
+      "element": "Water",
+      "rulingPlanet": "Jupiter & Neptune",
+      "luckyColour": "Sea-Mist Navy & Soft Gold",
+      "luckyNumber": 7,
+      "personalityTraits": [
+        "Compassionate",
+        "Imaginative",
+        "Intuitive",
+        "Gentle",
+        "Artistic"
+      ],
+      "personalitySummary": "You carry a poetic sensibility and a generous capacity for empathy. Your imagination perceives beauty and possibility in subtle places, giving you a comforting presence and deep creative insight.",
+      "careerTendencies": "Creative arts, design, music, healing professions, education, writing, counseling, research, and mission-driven work resonate with your empathetic vision. Clear schedules and gentle structure protect your focus and help your gifts thrive.",
+      "relationshipTendencies": "You connect deeply through kindness, imagination, and emotional presence. Choosing relationships that honor your sensitivity—and maintaining compassionate boundaries—keeps your heart open and grounded.",
+      "generalInterpretation": "This sample reading encourages pairing intuition with simple practical habits. Setting aside quiet time for reflection or creativity restores balance and brings surprising clarity to decisions ahead."
+    }
+  ],
+  "reasonGuidance": {
+    "Career & Job": "When reflecting on your career path, focus on roles that align with both your natural strengths and the pace at which you do your best thinking. Map out one skill to sharpen over the next ninety days and seek conversations with mentors whose integrity you admire. Steady visibility and clear boundaries around your energy tend to unlock timely opportunities.",
+    "Education & Studies": "Your learning journey benefits from rhythm rather than last-minute pressure. Break larger subjects into small daily milestones, teach concepts aloud to test understanding, and protect a calm, distraction-free study space. Curiosity paired with consistent review turns challenging material into lasting confidence.",
+    "Love & Relationships": "Meaningful connection grows strongest through unhurried honesty and small, consistent acts of care. Notice where you feel truly heard and respected, and communicate your hopes gently without rushing outcomes. Authentic presence invites deeper trust and harmony.",
+    "Marriage & Compatibility": "Long-term partnership thrives on shared values, mutual respect, and healthy communication during disagreements. Beyond surface attraction, look for emotional reliability, kindness in everyday moments, and willingness to grow together over time. Thoughtful conversations about expectations lay a lasting foundation.",
+    "Business & Entrepreneurship": "Sustainable ventures balance vision with disciplined execution. Validate ideas with real conversations before over-investing, keep your financial runway clear, and build relationships with dependable collaborators. Patience with early iteration often yields the most resilient growth.",
+    "Money & Finances": "Financial peace grows from clarity and steady habits. Review recurring commitments calmly, prioritize building a dependable reserve before chasing quick gains, and align major decisions with long-term goals rather than momentary pressure. Small, consistent steps compound quietly over time.",
+    "Family & Personal Life": "Personal fulfillment begins with emotional boundaries and sincere attention to the people who matter most. Creating simple shared rituals—meals, walks, or honest check-ins—strengthens bonds while leaving room for individual growth and quiet rest.",
+    "Health & Wellbeing": "Wellbeing responds beautifully to gentle consistency. Prioritize restorative sleep, unhurried movement, balanced nourishment, and short daily pauses away from screens. Listening early to signs of fatigue keeps both mind and body resilient. (For medical advice, always consult a qualified healthcare professional.)",
+    "Future Predictions": "Traditional astrology frames the future not as a rigid script, but as a landscape of seasons and choices. Rather than waiting passively for change, identify the qualities you wish to cultivate this year—clarity, courage, patience, or craft—and align your daily habits with them.",
+    "General Curiosity": "Exploring astrology can serve as a reflective mirror for your strengths, tendencies, and aspirations. Take what resonates as thoughtful inspiration, set aside what does not, and let self-awareness guide your next small step forward.",
+    "Other": "Whatever personal question inspired your visit today, pause to separate what is within your immediate control from what requires patience. Clarity often arrives when you combine honest self-reflection with one calm, deliberate action in the direction of your values."
+  }
+}

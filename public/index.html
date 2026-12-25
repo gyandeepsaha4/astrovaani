@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AstroVaani — Personalized Vedic astrology platform. Claim your one-time free sample astrology report exploring personality, career, relationships, and guidance.">
+    <title>AstroVaani – Personalized Vedic Astrology</title>
+
+    <!-- Google Fonts: Cinzel (Brand), Cormorant Garamond (Headings), Poppins (Body & UI) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <!-- Subtle Starry Background Layer -->
+    <canvas id="starfield" class="starfield-canvas" aria-hidden="true"></canvas>
+
+    <!-- Header & Navigation -->
+    <header class="site-header" id="siteHeader">
+        <div class="container nav-container">
+            <a href="#home" class="brand-logo" aria-label="AstroVaani Home">
+                <svg class="logo-mark" width="40" height="40" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <circle cx="24" cy="24" r="21" stroke="#C6A65B" stroke-width="1.25" stroke-opacity="0.65"/>
+                    <circle cx="24" cy="24" r="16.5" stroke="#C6A65B" stroke-width="0.75" stroke-dasharray="2 3" stroke-opacity="0.5"/>
+                    <path d="M27.5 13.5C21.7 13.5 17 18.2 17 24C17 29.8 21.7 34.5 27.5 34.5C29.4 34.5 31.2 34 32.7 33.1C28.8 33.7 24.8 31.6 23.2 27.7C21.4 23.4 23.4 18.4 27.7 16.6C29.3 15.9 31 15.7 32.6 15.9C31.1 14.4 29.4 13.5 27.5 13.5Z" fill="#C6A65B"/>
+                    <path d="M31.5 17L32.3 19.2L34.5 20L32.3 20.8L31.5 23L30.7 20.8L28.5 20L30.7 19.2L31.5 17Z" fill="#F5F3EB"/>
+                    <circle cx="15" cy="14" r="1.2" fill="#E5C77F"/>
+                    <circle cx="36" cy="29" r="1" fill="#F5F3EB" opacity="0.8"/>
+                    <circle cx="12" cy="29" r="0.9" fill="#C6A65B" opacity="0.8"/>
+                </svg>
+                <span class="brand-name">Astro<span>Vaani</span></span>
+            </a>
+
+            <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primaryNav">
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+            </button>
+
+            <nav class="primary-nav" id="primaryNav" aria-label="Primary Navigation">
+                <ul class="nav-list">
+                    <li><a href="#home" class="nav-link">Home</a></li>
+                    <li><a href="#about" class="nav-link">About Us</a></li>
+                    <li class="nav-dropdown" id="servicesDropdownItem">
+                        <button class="nav-link dropdown-trigger" id="servicesDropdownBtn" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="servicesDropdownMenu">
+                            Services
+                            <svg class="chevron-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <polyline points="6 9 12 15 18 9"></polyline>
+                            </svg>
+                        </button>
+                        <ul class="dropdown-menu" id="servicesDropdownMenu" role="menu">
+                            <li role="none"><a href="#services" class="dropdown-item" role="menuitem" data-service-target="Janam Kundli">Janam Kundli</a></li>
+                            <li role="none"><a href="#services" class="dropdown-item" role="menuitem" data-service-target="Career Astrology">Career Astrology</a></li>
+                            <li role="none"><a href="#services" class="dropdown-item" role="menuitem" data-service-target="Love Compatibility">Love Compatibility</a></li>
+                            <li role="none"><a href="#services" class="dropdown-item" role="menuitem" data-service-target="Numerology">Numerology</a></li>
+                            <li role="none"><a href="#services" class="dropdown-item" role="menuitem" data-service-target="Future Predictions">Future Predictions</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#how-it-works" class="nav-link">How It Works</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                </ul>
+                <a href="#free-report" class="btn btn-primary nav-cta">Get Free Report</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero-section" id="home">
+            <!-- Flowing Cosmic Nebula Wave & Subtle Ringed Planet Backdrop -->
+            <div class="hero-backdrop" aria-hidden="true">
+                <svg class="hero-nebula-svg" viewBox="0 0 1440 820" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="nebulaWave1" x1="0%" y1="60%" x2="100%" y2="30%">
+                            <stop offset="0%" stop-color="#0F1729" stop-opacity="0"/>
+                            <stop offset="28%" stop-color="#26365C" stop-opacity="0.52"/>
+                            <stop offset="56%" stop-color="#354C82" stop-opacity="0.34"/>
+                            <stop offset="85%" stop-color="#1C243B" stop-opacity="0.22"/>
+                            <stop offset="100%" stop-color="#070A18" stop-opacity="0"/>
+                        </linearGradient>
+                        <linearGradient id="nebulaWave2" x1="0%" y1="80%" x2="100%" y2="20%">
+                            <stop offset="0%" stop-color="#192544" stop-opacity="0"/>
+                            <stop offset="35%" stop-color="#3C548E" stop-opacity="0.28"/>
+                            <stop offset="68%" stop-color="#C6A65B" stop-opacity="0.09"/>
+                            <stop offset="100%" stop-color="#070A18" stop-opacity="0"/>
+                        </linearGradient>
+                        <linearGradient id="nebulaEdge" x1="0%" y1="50%" x2="100%" y2="50%">
+                            <stop offset="0%" stop-color="#7A94C8" stop-opacity="0"/>
+                            <stop offset="32%" stop-color="#A7B8DC" stop-opacity="0.28"/>
+                            <stop offset="64%" stop-color="#E5C77F" stop-opacity="0.16"/>
+                            <stop offset="100%" stop-color="#7A94C8" stop-opacity="0"/>
+                        </linearGradient>
+                        <radialGradient id="planetGrad" cx="35%" cy="32%" r="72%">
+                            <stop offset="0%" stop-color="#4A649E" stop-opacity="0.88"/>
+                            <stop offset="55%" stop-color="#1D2A4A" stop-opacity="0.92"/>
+                            <stop offset="100%" stop-color="#090E20" stop-opacity="0.96"/>
+                        </radialGradient>
+                        <filter id="nebulaBlur" x="-15%" y="-15%" width="130%" height="130%">
+                            <feGaussianBlur stdDeviation="24"/>
+                        </filter>
+                        <filter id="softWaveBlur" x="-10%" y="-10%" width="120%" height="120%">
+                            <feGaussianBlur stdDeviation="8"/>
+                        </filter>
+                    </defs>
+
+                    <!-- Sweeping Cosmic Silk Ribbons -->
+                    <path d="M-80 430 C 120 420, 210 610, 410 660 C 620 712, 790 610, 1020 530 C 1210 462, 1340 430, 1520 445 L 1520 560 C 1320 545, 1180 570, 990 638 C 760 720, 580 795, 360 730 C 160 672, 95 510, -80 505 Z" fill="url(#nebulaWave1)" filter="url(#nebulaBlur)"/>
+                    <path d="M-60 470 C 160 465, 250 645, 455 680 C 675 718, 860 560, 1090 485 C 1255 432, 1370 420, 1510 430" stroke="url(#nebulaEdge)" stroke-width="2.2" filter="url(#softWaveBlur)"/>
+                    <path d="M-40 505 C 190 515, 290 678, 520 704 C 755 730, 920 595, 1160 520 C 1300 476, 1410 465, 1520 480 L 1520 595 C 1360 590, 1210 610, 1010 680 C 780 760, 620 810, 420 765 C 210 718, 125 565, -40 555 Z" fill="url(#nebulaWave2)" filter="url(#nebulaBlur)"/>
+
+                    <!-- Distant Ringed Planet (Subtle Left-Center Accent) -->
+                    <g class="hero-planet" opacity="0.58">
+                        <ellipse cx="470" cy="404" rx="56" ry="13" transform="rotate(-14 470 404)" stroke="#8EA4D0" stroke-width="1.3" stroke-opacity="0.4"/>
+                        <circle cx="470" cy="404" r="24" fill="url(#planetGrad)"/>
+                        <path d="M416 417 A56 13 -14 0 0 524 391" stroke="#C6A65B" stroke-width="1.15" stroke-opacity="0.48" fill="none"/>
+                    </g>
+                </svg>
+            </div>
+            <div class="hero-glow hero-glow-left" aria-hidden="true"></div>
+            <div class="hero-glow hero-glow-right" aria-hidden="true"></div>
+
+            <div class="container hero-grid">
+                <div class="hero-content reveal">
+                    <span class="hero-eyebrow">Personalized Vedic Astrology</span>
+
+                    <h1 class="hero-title">Unlock Your<br>Cosmic Blueprint</h1>
+
+                    <div class="hero-chip-row">
+                        <span class="hero-chip">Birth Chart &amp; Zodiac Insights</span>
+                    </div>
+
+                    <p class="hero-subtitle">
+                        Discover insights into your personality, career, relationships and life journey through the ancient wisdom of Vedic astrology.
+                    </p>
+
+                    <div class="hero-highlight">
+                        <span class="highlight-dot" aria-hidden="true"></span>
+                        Your First Personalized Astrology Report is Free
+                    </div>
+
+                    <div class="hero-actions">
+                        <a href="#free-report" class="btn btn-primary btn-lg">Get My Free Report</a>
+                        <a href="#services" class="btn btn-secondary btn-lg">Explore Services</a>
+                    </div>
+
+                    <div class="hero-trust-note">
+                        <span>One-time complimentary sample reading</span>
+                        <span class="trust-divider" aria-hidden="true">•</span>
+                        <span>Private &amp; respectful of your data</span>
+                    </div>
+                </div>
+
+                <!-- Main Visual Element: Interactive 3D Celestial Sphere (Canvas) -->
+                <div class="hero-visual reveal" aria-hidden="true">
+                    <div class="celestial-sphere-wrap">
+                        <div class="sphere-atmosphere"></div>
+                        <canvas id="celestialCanvas" class="celestial-canvas"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Monochrome Zodiac Symbol Ribbon (Vector SVG so no OS emoji colors) -->
+            <div class="zodiac-ribbon" aria-hidden="true">
+                <div class="container zodiac-ribbon-inner">
+                    <svg class="zodiac-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><title>Aries</title><path d="M12 20V10M12 10C12 6.5 9.5 4.5 7 5C4.8 5.4 4.2 7.8 5.8 9M12 10C12 6.5 14.5 4.5 17 5C19.2 5.4 19.8 7.8 18.2 9"/></svg>
+                    <svg class="zodiac-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><title>Taurus</title><circle cx="12" cy="14" r="5"/><path d="M6.5 5.5C7.2 8.2 9.4 9.5 12 9.5C14.6 9.5 16.8 8.2 17.5 5.5"/></svg>
+                    <svg class="zodiac-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><title>Gemini</title><path d="M6 5.5C9.5 7 14.5 7 18 5.5M6 18.5C9.5 17 14.5 17 18 18.5M9.2 6.5V17.5M14.8 6.5V17.5"/></svg>
+                    <svg class="zodiac-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><title>Cancer</title><circle cx="7.5" cy="9" r="2.6"/><circle cx="16.5" cy="15" r="2.6"/><path d="M10.1 8.4C13.5 7.4 17 8.4 19 10.8M13.9 15.6C10.5 16.6 7 15.6 5 13.2"/></svg>
+                    <svg class="zodiac-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><title>Leo</title><circle cx="7.5" cy="14.5" r="2.6"/><path d="M9.6 12.8C10.4 9 12.5 5.5 15.2 6.5C17.4 7.3 16.8 11.4 15.2 14.2C14.1 16.1 14.6 18.4 16.8 18.4C18.2 18.4 19 17.4 19.2 16.4"/></svg>
+                    <svg class="zodiac-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><title>Virgo</title><path d="M5 7.5V16M5 9.5C5 7.2 8.2 7.2 8.2 9.5V16M8.2 9.5C8.2 7.2 11.4 7.2 11.4 9.5V16M11.4 9.5C11.4 7.2 14.6 7.2 14.6 9.5V15.5C14.6 17.8 16.6 18.8 18.6 17.6M14.6 10.5C17.8 8.8 19.6 11.4 17.6 14.2C16.2 16.1 13.5 17.6 11.8 18.6"/></svg>
+                    <svg class="zodiac-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><title>Libra</title><path d="M4.5 17.5H19.5M4.5 13.5H8.8C8 10.8 9.7 8 12 8C14.3 8 16 10.8 15.2 13.5H19.5"/></svg>
+                    <svg class="zodiac-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><title>Scorpio</title><path d="M4.5 7.5V16M4.5 9.5C4.5 7.2 8 7.2 8 9.5V16M8 9.5C8 7.2 11.5 7.2 11.5 9.5V16M11.5 9.5C11.5 7.2 15 7.2 15 9.5V15.8C15 17.2 16.2 17.8 18.5 16.2M17 14.6L19.4 15.8L18.4 18.2"/></svg>
+                    <svg class="zodiac-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><title>Sagittarius</title><path d="M6 18L18 6M12.5 6H18V11.5M7.5 11.5L12.5 16.5"/></svg>
+                    <svg class="zodiac-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><title>Capricorn</title><path d="M5.5 7.5L8.2 15.5M5.5 9.5C5.5 6.8 9.2 6.8 9.6 9.8L11.2 16.8M11.2 11.6C12 8.2 16.4 7.8 16.8 11.4C17.2 14.4 14.2 15.6 13.8 18.2M14 14.5C14 17.2 16.5 18.6 18.6 17.2C20.2 16.1 19.6 13.2 17.2 13.2C15.5 13.2 14.5 14 14 14.5Z"/></svg>
+                    <svg class="zodiac-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><title>Aquarius</title><path d="M4.5 10L7.5 7.5L10.5 10L13.5 7.5L16.5 10L19.5 7.5M4.5 16L7.5 13.5L10.5 16L13.5 13.5L16.5 16L19.5 13.5"/></svg>
+                    <svg class="zodiac-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><title>Pisces</title><path d="M7.5 5.5C10.5 9.5 10.5 14.5 7.5 18.5M16.5 5.5C13.5 9.5 13.5 14.5 16.5 18.5M5.5 12H18.5"/></svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works Section -->
+        <section class="section section-alt" id="how-it-works">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-label">Simple Process</span>
+                    <h2 class="section-title">How It Works</h2>
+                    <p class="section-subtitle">
+                        Begin your reflection in three quiet, effortless steps.
+                    </p>
+                </div>
+
+                <div class="steps-grid">
+                    <article class="step-card reveal">
+                        <div class="step-number">01</div>
+                        <div class="icon-badge" aria-hidden="true">
+                            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 20h9"></path>
+                                <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="card-title">Step 1 – Enter Your Details</h3>
+                        <p class="card-text">
+                            Provide your personal and birth information along with the area of life you would like guidance on.
+                        </p>
+                    </article>
+
+                    <article class="step-card reveal">
+                        <div class="step-number">02</div>
+                        <div class="icon-badge" aria-hidden="true">
+                            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="9"></circle>
+                                <path d="M12 3v18"></path>
+                                <path d="M3 12h18"></path>
+                                <circle cx="12" cy="12" r="3"></circle>
+                            </svg>
+                        </div>
+                        <h3 class="card-title">Step 2 – Generate Your Report</h3>
+                        <p class="card-text">
+                            Receive a personalized sample astrology interpretation matched to your birth date and chosen theme.
+                        </p>
+                    </article>
+
+                    <article class="step-card reveal">
+                        <div class="step-number">03</div>
+                        <div class="icon-badge" aria-hidden="true">
+                            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 2L14.8 8.5L22 9.3L16.6 14L18.2 21L12 17.3L5.8 21L7.4 14L2 9.3L9.2 8.5L12 2Z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="card-title">Step 3 – Explore Your Insights</h3>
+                        <p class="card-text">
+                            Explore personality, career and relationship insights in an elegant, printable report crafted for clarity.
+                        </p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section class="section" id="services">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-label">Our Offerings</span>
+                    <h2 class="section-title">Celestial Services</h2>
+                    <p class="section-subtitle">
+                        Traditional interpretive disciplines brought together in a serene modern platform. Full Vedic calculation engines are rolling out progressively.
+                    </p>
+                </div>
+
+                <div class="services-grid">
+                    <article class="service-card reveal" data-service-name="Janam Kundli">
+                        <div class="icon-badge" aria-hidden="true">
+                            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <rect x="3" y="3" width="18" height="18" rx="1"></rect>
+                                <line x1="3" y1="3" x2="21" y2="21"></line>
+                                <line x1="21" y1="3" x2="3" y2="21"></line>
+                                <polygon points="12,3 21,12 12,21 3,12"></polygon>
+                            </svg>
+                        </div>
+                        <h3 class="card-title">Janam Kundli</h3>
+                        <p class="card-text">
+                            Sidereal Vedic birth chart analysis detailing Lagna, Moon sign, Nakshatra, and planetary house placements.
+                        </p>
+                        <button type="button" class="btn btn-secondary btn-sm service-explore-btn" data-service="Janam Kundli" data-status="coming-soon">
+                            Explore
+                        </button>
+                    </article>
+
+                    <article class="service-card reveal" data-service-name="Career Astrology">
+                        <div class="icon-badge" aria-hidden="true">
+                            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="9"></circle>
+                                <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+                            </svg>
+                        </div>
+                        <h3 class="card-title">Career Astrology</h3>
+                        <p class="card-text">
+                            Reflective guidance on professional strengths, work environments, leadership style, and growth directions.
+                        </p>
+                        <button type="button" class="btn btn-secondary btn-sm service-explore-btn" data-service="Career Astrology" data-status="coming-soon">
+                            Explore
+                        </button>
+                    </article>
+
+                    <article class="service-card reveal" data-service-name="Love Compatibility">
+                        <div class="icon-badge" aria-hidden="true">
+                            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="card-title">Love Compatibility</h3>
+                        <p class="card-text">
+                            Understand emotional rhythms, communication styles, and shared harmony between partners.
+                        </p>
+                        <button type="button" class="btn btn-secondary btn-sm service-explore-btn" data-service="Love Compatibility" data-status="coming-soon">
+                            Explore
+                        </button>
+                    </article>
+
+                    <article class="service-card reveal" data-service-name="Numerology">
+                        <div class="icon-badge" aria-hidden="true">
+                            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                <polygon points="12 2 20 7 20 17 12 22 4 17 4 7 12 2"></polygon>
+                                <circle cx="12" cy="12" r="3"></circle>
+                            </svg>
+                        </div>
+                        <h3 class="card-title">Numerology</h3>
+                        <p class="card-text">
+                            Explore symbolic patterns associated with birth dates and life path numbers in traditional numerology.
+                        </p>
+                        <button type="button" class="btn btn-secondary btn-sm service-explore-btn" data-service="Numerology" data-status="coming-soon">
+                            Explore
+                        </button>
+                    </article>
+
+                    <article class="service-card reveal" data-service-name="Future Predictions">
+                        <div class="icon-badge" aria-hidden="true">
+                            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="card-title">Future Predictions</h3>
+                        <p class="card-text">
+                            Traditional transit and Dasha perspectives framed thoughtfully for planning upcoming life seasons.
+                        </p>
+                        <button type="button" class="btn btn-secondary btn-sm service-explore-btn" data-service="Future Predictions" data-status="coming-soon">
+                            Explore
+                        </button>
+                    </article>
+
+                    <article class="service-card reveal" data-service-name="Marriage Compatibility">
+                        <div class="icon-badge" aria-hidden="true">
+                            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="9" cy="12" r="5"></circle>
+                                <circle cx="15" cy="12" r="5"></circle>
+                            </svg>
+                        </div>
+                        <h3 class="card-title">Marriage Compatibility</h3>
+                        <p class="card-text">
+                            Traditional Kundli Milan (Ashtakoota) insights honoring shared values, trust, and lifelong partnership.
+                        </p>
+                        <button type="button" class="btn btn-secondary btn-sm service-explore-btn" data-service="Marriage Compatibility" data-status="coming-soon">
+                            Explore
+                        </button>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Free Astrology Report Form Section -->
+        <section class="section section-alt" id="free-report">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-label">Complimentary Sample</span>
+                    <h2 class="section-title">Get Your Free Astrology Report</h2>
+                    <p class="section-subtitle">
+                        Enter your details to receive your personalized astrology insights.
+                    </p>
+                </div>
+
+                <!-- Returning User Banner (only visible if this browser holds a local report reference token) -->
+                <div class="saved-report-banner" id="savedReportBanner" hidden>
+                    <div class="saved-banner-content">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E5C77F" stroke-width="1.8" aria-hidden="true">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                            <polyline points="14 2 14 8 20 8"></polyline>
+                            <line x1="16" y1="13" x2="8" y2="13"></line>
+                            <line x1="16" y1="17" x2="8" y2="17"></line>
+                        </svg>
+                        <span>You already generated a free sample report in this browser.</span>
+                    </div>
+                    <a href="/report.html" id="viewSavedReportLink" class="btn btn-secondary btn-sm">View My Saved Report</a>
+                </div>
+
+                <div class="form-card reveal">
+                    <div class="form-alert" id="formAlert" role="alert" hidden></div>
+
+                    <form id="astrologyForm" novalidate>
+                        <div class="form-grid">
+                            <!-- Full Name -->
+                            <div class="form-group">
+                                <label for="fullName">Full Name <span class="required">*</span></label>
+                                <input type="text" id="fullName" name="fullName" placeholder="e.g. Rahul Sharma" autocomplete="name" required>
+                                <span class="field-error" id="fullNameError" aria-live="polite"></span>
+                            </div>
+
+                            <!-- Phone Number with Country Code -->
+                            <div class="form-group">
+                                <label for="phoneNumber">Phone Number <span class="required">*</span></label>
+                                <div class="phone-input-group">
+                                    <select id="countryCode" name="countryCode" aria-label="Country code">
+                                        <option value="+91" selected>IN +91</option>
+                                        <option value="+1">US +1</option>
+                                        <option value="+44">UK +44</option>
+                                        <option value="+61">AU +61</option>
+                                        <option value="+971">AE +971</option>
+                                        <option value="+65">SG +65</option>
+                                        <option value="+49">DE +49</option>
+                                        <option value="+33">FR +33</option>
+                                        <option value="+81">JP +81</option>
+                                    </select>
+                                    <input type="tel" id="phoneNumber" name="phoneNumber" placeholder="9876543210" autocomplete="tel-national" inputmode="tel" required>
+                                </div>
+                                <span class="field-error" id="phoneError" aria-live="polite"></span>
+                            </div>
+
+                            <!-- Email Address -->
+                            <div class="form-group">
+                                <label for="email">Email Address <span class="required">*</span></label>
+                                <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+                                <span class="field-error" id="emailError" aria-live="polite"></span>
+                            </div>
+
+                            <!-- Date of Birth -->
+                            <div class="form-group">
+                                <label for="dateOfBirth">Date of Birth <span class="required">*</span></label>
+                                <input type="date" id="dateOfBirth" name="dateOfBirth" min="1900-01-01" required>
+                                <span class="field-error" id="dateOfBirthError" aria-live="polite"></span>
+                            </div>
+
+                            <!-- Time of Birth -->
+                            <div class="form-group">
+                                <label for="timeOfBirth">Time of Birth <span class="required">*</span></label>
+                                <input type="time" id="timeOfBirth" name="timeOfBirth" required>
+                                <span class="field-error" id="timeOfBirthError" aria-live="polite"></span>
+                            </div>
+
+                            <!-- Birthplace -->
+                            <div class="form-group">
+                                <label for="birthplace">Birthplace <span class="required">*</span></label>
+                                <input type="text" id="birthplace" name="birthplace" placeholder="City, State / Country" required>
+                                <span class="field-error" id="birthplaceError" aria-live="polite"></span>
+                            </div>
+
+                            <!-- Reason Dropdown -->
+                            <div class="form-group form-group-full">
+                                <label for="reportReason">What would you like guidance on? <span class="required">*</span></label>
+                                <select id="reportReason" name="reportReason" required>
+                                    <option value="">Select a topic...</option>
+                                    <option value="Career & Job">Career &amp; Job</option>
+                                    <option value="Education & Studies">Education &amp; Studies</option>
+                                    <option value="Love & Relationships">Love &amp; Relationships</option>
+                                    <option value="Marriage & Compatibility">Marriage &amp; Compatibility</option>
+                                    <option value="Business & Entrepreneurship">Business &amp; Entrepreneurship</option>
+                                    <option value="Money & Finances">Money &amp; Finances</option>
+                                    <option value="Family & Personal Life">Family &amp; Personal Life</option>
+                                    <option value="Health & Wellbeing">Health &amp; Wellbeing</option>
+                                    <option value="Future Predictions">Future Predictions</option>
+                                    <option value="General Curiosity">General Curiosity</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                                <span class="field-error" id="reportReasonError" aria-live="polite"></span>
+                            </div>
+
+                            <!-- Conditional Other Reason Input -->
+                            <div class="form-group form-group-full" id="otherReasonGroup" hidden>
+                                <label for="otherReason">Please specify your reason <span class="required">*</span></label>
+                                <input type="text" id="otherReason" name="otherReason" placeholder="Briefly describe what you'd like guidance on" maxlength="160">
+                                <span class="field-error" id="otherReasonError" aria-live="polite"></span>
+                            </div>
+                        </div>
+
+                        <!-- Consent Checkbox -->
+                        <div class="form-group consent-group">
+                            <label class="checkbox-label" for="consent">
+                                <input type="checkbox" id="consent" name="consent" required>
+                                <span>
+                                    I consent to AstroVaani using my submitted details to generate and privately save my one-time sample astrology report. My contact details will not be used for marketing without separate consent.
+                                </span>
+                            </label>
+                            <span class="field-error" id="consentError" aria-live="polite"></span>
+                        </div>
+
+                        <div class="form-submit-row">
+                            <button type="submit" class="btn btn-primary btn-lg btn-submit" id="submitReportBtn">
+                                <span class="btn-label">Generate My Free Report</span>
+                                <span class="btn-spinner" aria-hidden="true"></span>
+                            </button>
+                            <p class="form-footnote">
+                                Prototype note: One free report is tracked per email address. This does not prevent using multiple emails. Your browser saves only a random report reference token—never your personal contact details.
+                            </p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Us Section -->
+        <section class="section" id="about">
+            <div class="container about-grid">
+                <div class="about-visual reveal" aria-hidden="true">
+                    <div class="about-emblem-card">
+                        <svg viewBox="0 0 360 360" class="about-svg" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="180" cy="180" r="145" stroke="#C6A65B" stroke-width="0.9" stroke-opacity="0.35"/>
+                            <circle cx="180" cy="180" r="118" stroke="#C6A65B" stroke-width="0.7" stroke-dasharray="3 6" stroke-opacity="0.45"/>
+                            <polygon points="180,45 297,248 63,248" stroke="#E5C77F" stroke-width="0.9" stroke-opacity="0.4"/>
+                            <polygon points="180,315 297,112 63,112" stroke="#C6A65B" stroke-width="0.9" stroke-opacity="0.35"/>
+                            <circle cx="180" cy="180" r="64" fill="#1C243B" fill-opacity="0.65" stroke="#C6A65B" stroke-width="1"/>
+                            <path d="M180 132L187 173L228 180L187 187L180 228L173 187L132 180L173 173L180 132Z" fill="#E5C77F" fill-opacity="0.8"/>
+                            <circle cx="180" cy="180" r="7" fill="#F5F3EB"/>
+                            <circle cx="180" cy="45" r="3" fill="#E5C77F"/>
+                            <circle cx="297" cy="248" r="2.5" fill="#F5F3EB"/>
+                            <circle cx="63" cy="248" r="2.5" fill="#F5F3EB"/>
+                            <circle cx="180" cy="315" r="3" fill="#E5C77F"/>
+                            <circle cx="297" cy="112" r="2.5" fill="#C6A65B"/>
+                            <circle cx="63" cy="112" r="2.5" fill="#C6A65B"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="about-content reveal">
+                    <span class="section-label">About AstroVaani</span>
+                    <h2 class="section-title">Ancient Wisdom, Thoughtfully Reimagined</h2>
+                    <p class="about-text">
+                        AstroVaani is a digital astrology platform inspired by the enduring traditions of Vedic astrology. Our mission is to make cosmic reflection calm, clear, and accessible—free from fear-based language or cluttered interfaces.
+                    </p>
+                    <p class="about-text">
+                        This prototype offers a complimentary sample interpretation based on your date of birth and focus area using a curated dataset. We are transparent about what our sample reading provides: it uses date-based Western sun sign matching rather than a full sidereal Janam Kundli, which will be integrated with dedicated astronomical calculation engines in future releases.
+                    </p>
+
+                    <div class="about-pillars">
+                        <div class="pillar-item">
+                            <span class="pillar-title">Honest Guidance</span>
+                            <span class="pillar-desc">Clearly labeled sample readings without exaggerated promises.</span>
+                        </div>
+                        <div class="pillar-item">
+                            <span class="pillar-title">Privacy First</span>
+                            <span class="pillar-desc">Submissions are stored outside public folders and never exposed publicly.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section class="section section-alt" id="faq">
+            <div class="container faq-container">
+                <div class="section-header reveal">
+                    <span class="section-label">Common Questions</span>
+                    <h2 class="section-title">Frequently Asked Questions</h2>
+                </div>
+
+                <div class="accordion reveal">
+                    <div class="accordion-item">
+                        <button class="accordion-trigger" type="button" aria-expanded="false">
+                            <span>Is the first astrology report free?</span>
+                            <span class="accordion-icon" aria-hidden="true"></span>
+                        </button>
+                        <div class="accordion-panel" hidden>
+                            <p>Yes. Every new visitor can claim one complimentary sample personalized astrology report by completing the birth details form. No payment or card details are requested.</p>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <button class="accordion-trigger" type="button" aria-expanded="false">
+                            <span>What information is required?</span>
+                            <span class="accordion-icon" aria-hidden="true"></span>
+                        </button>
+                        <div class="accordion-panel" hidden>
+                            <p>We ask for your full name, phone number with country code, email address, date of birth, time of birth, birthplace, and the primary topic you would like guidance on, along with your consent to generate and save the report.</p>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <button class="accordion-trigger" type="button" aria-expanded="false">
+                            <span>Can I generate more than one free report?</span>
+                            <span class="accordion-icon" aria-hidden="true"></span>
+                        </button>
+                        <div class="accordion-panel" hidden>
+                            <p>In this prototype, each email address is limited to one free sample report. Note that this prototype check relies on the submitted email identity and does not prevent someone from registering with a different email address.</p>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <button class="accordion-trigger" type="button" aria-expanded="false">
+                            <span>Is my personal information secure?</span>
+                            <span class="accordion-icon" aria-hidden="true"></span>
+                        </button>
+                        <div class="accordion-panel" hidden>
+                            <p>Yes. Submitted details are validated, sanitized, and saved privately on the server outside the public web folder. We do not expose personal data through public endpoints or use your contact details for marketing without separate consent.</p>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <button class="accordion-trigger" type="button" aria-expanded="false">
+                            <span>Is the report an accurate Kundli?</span>
+                            <span class="accordion-icon" aria-hidden="true"></span>
+                        </button>
+                        <div class="accordion-panel" hidden>
+                            <p>No—we keep this transparent. This prototype report is a clearly labeled sample interpretation matched using your Western zodiac sun sign (from your birth date) and selected topic. Accurate Vedic Janam Kundli calculations (planetary positions, Lagna, Moon sign, and Nakshatra) require a dedicated ephemeris engine planned for a future version.</p>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <button class="accordion-trigger" type="button" aria-expanded="false">
+                            <span>Can I access my previous report?</span>
+                            <span class="accordion-icon" aria-hidden="true"></span>
+                        </button>
+                        <div class="accordion-panel" hidden>
+                            <p>Yes, if you are using the same browser where you generated it. We store only a random report reference token in your browser's local storage so returning visitors can reopen their report safely. For privacy, reports are never revealed merely by re-entering an email address.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="section" id="contact">
+            <div class="container contact-grid">
+                <div class="contact-info reveal">
+                    <span class="section-label">Get In Touch</span>
+                    <h2 class="section-title">Speak With AstroVaani</h2>
+                    <p class="contact-text">
+                        Have questions about our platform, upcoming Vedic calculation features, or privacy practices? Send us a quiet note and we will respond as soon as possible.
+                    </p>
+                    <div class="contact-details">
+                        <div class="contact-detail-item">
+                            <span class="detail-label">Platform Support</span>
+                            <span class="detail-value">hello@astrovaani.example</span>
+                        </div>
+                        <div class="contact-detail-item">
+                            <span class="detail-label">Response Window</span>
+                            <span class="detail-value">Typically within 24–48 hours</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-card reveal">
+                    <div class="form-alert" id="contactAlert" role="alert" hidden></div>
+
+                    <form id="contactForm" novalidate>
+                        <div class="form-group">
+                            <label for="contactName">Name <span class="required">*</span></label>
+                            <input type="text" id="contactName" name="name" placeholder="Your full name" required>
+                            <span class="field-error" id="contactNameError" aria-live="polite"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="contactEmail">Email <span class="required">*</span></label>
+                            <input type="email" id="contactEmail" name="email" placeholder="you@example.com" required>
+                            <span class="field-error" id="contactEmailError" aria-live="polite"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="contactMessage">Message <span class="required">*</span></label>
+                            <textarea id="contactMessage" name="message" rows="4" placeholder="How can we help you?" required></textarea>
+                            <span class="field-error" id="contactMessageError" aria-live="polite"></span>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-submit" id="contactSubmitBtn">
+                            <span class="btn-label">Send Message</span>
+                            <span class="btn-spinner" aria-hidden="true"></span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#home" class="brand-logo" aria-label="AstroVaani Home">
+                        <svg class="logo-mark" width="34" height="34" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <circle cx="24" cy="24" r="21" stroke="#C6A65B" stroke-width="1.25" stroke-opacity="0.65"/>
+                            <path d="M27.5 13.5C21.7 13.5 17 18.2 17 24C17 29.8 21.7 34.5 27.5 34.5C29.4 34.5 31.2 34 32.7 33.1C28.8 33.7 24.8 31.6 23.2 27.7C21.4 23.4 23.4 18.4 27.7 16.6C29.3 15.9 31 15.7 32.6 15.9C31.1 14.4 29.4 13.5 27.5 13.5Z" fill="#C6A65B"/>
+                            <path d="M31.5 17L32.3 19.2L34.5 20L32.3 20.8L31.5 23L30.7 20.8L28.5 20L30.7 19.2L31.5 17Z" fill="#F5F3EB"/>
+                        </svg>
+                        <span class="brand-name">Astro<span>Vaani</span></span>
+                    </a>
+                    <p class="footer-description">
+                        A modern digital sanctuary inspired by traditional Vedic astrology, designed for thoughtful reflection and timeless elegance.
+                    </p>
+                </div>
+
+                <div class="footer-column">
+                    <h4 class="footer-heading">Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#how-it-works">How It Works</a></li>
+                        <li><a href="#free-report">Get Free Report</a></li>
+                        <li><a href="#faq">FAQ</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h4 class="footer-heading">Services</h4>
+                    <ul class="footer-links">
+                        <li><a href="#services">Janam Kundli</a></li>
+                        <li><a href="#services">Career Astrology</a></li>
+                        <li><a href="#services">Love Compatibility</a></li>
+                        <li><a href="#services">Numerology</a></li>
+                        <li><a href="#services">Future Predictions</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h4 class="footer-heading">Connect &amp; Legal</h4>
+                    <ul class="footer-links">
+                        <li><a href="#contact">Contact Us</a></li>
+                        <li><button type="button" class="footer-link-btn" data-modal-open="privacyModal">Privacy Policy</button></li>
+                        <li><button type="button" class="footer-link-btn" data-modal-open="disclaimerModal">Astrology Disclaimer</button></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; <span id="currentYear">2026</span> AstroVaani. All rights reserved.</p>
+                <p class="footer-disclaimer-line">Sample reports are for interpretive and reflective purposes only.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Service "Coming Soon" Toast -->
+    <div class="toast" id="serviceToast" role="status" aria-live="polite" hidden>
+        <div class="toast-content">
+            <strong id="toastTitle">Coming Soon</strong>
+            <p id="toastMessage">This feature is currently in development.</p>
+        </div>
+        <button type="button" class="toast-close" id="toastClose" aria-label="Close notification">&times;</button>
+    </div>
+
+    <!-- Privacy Policy Modal -->
+    <div class="modal-backdrop" id="privacyModal" role="dialog" aria-modal="true" aria-labelledby="privacyModalTitle" hidden>
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h3 id="privacyModalTitle">Privacy Policy</h3>
+                <button type="button" class="modal-close" data-modal-close aria-label="Close Privacy Policy">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>AstroVaani respects your privacy. Details submitted through the free report form are validated on the server and saved privately outside the public web folder strictly to generate and retain your sample report.</p>
+                <p>We do not expose personal information through public endpoints or static files, and we will not use your phone number or email address for marketing without separate, explicit consent.</p>
+                <p>For returning access in this prototype, your browser stores only a random reference token (<code>reportRef</code>) in local storage—never your email, phone number, or birth details.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Astrology Disclaimer Modal -->
+    <div class="modal-backdrop" id="disclaimerModal" role="dialog" aria-modal="true" aria-labelledby="disclaimerModalTitle" hidden>
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h3 id="disclaimerModalTitle">Astrology Disclaimer</h3>
+                <button type="button" class="modal-close" data-modal-close aria-label="Close Astrology Disclaimer">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Astrology is a traditional interpretive practice and does not guarantee future events or outcomes. Insights offered on AstroVaani are meant purely for personal reflection and informational purposes.</p>
+                <p>Please note that this prototype uses date-based Western sun sign matching from a curated sample dataset rather than a complete sidereal Vedic Janam Kundli calculation. Do not treat sample readings as medical, legal, psychological, or financial advice.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/main.js"></script>
+    <script src="/js/celestial.js"></script>
+    <script src="/js/form.js"></script>
+</body>
+</html>

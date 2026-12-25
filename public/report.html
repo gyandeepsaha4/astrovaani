@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Your personalized sample astrology report from AstroVaani.">
+    <title>Your Astrology Report – AstroVaani</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body class="report-body">
+    <canvas id="starfield" class="starfield-canvas" aria-hidden="true"></canvas>
+
+    <!-- Minimal Report Header -->
+    <header class="site-header report-header no-print">
+        <div class="container nav-container">
+            <a href="/index.html" class="brand-logo" aria-label="AstroVaani Home">
+                <svg class="logo-mark" width="36" height="36" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <circle cx="24" cy="24" r="21" stroke="#C6A65B" stroke-width="1.25" stroke-opacity="0.65"/>
+                    <path d="M27.5 13.5C21.7 13.5 17 18.2 17 24C17 29.8 21.7 34.5 27.5 34.5C29.4 34.5 31.2 34 32.7 33.1C28.8 33.7 24.8 31.6 23.2 27.7C21.4 23.4 23.4 18.4 27.7 16.6C29.3 15.9 31 15.7 32.6 15.9C31.1 14.4 29.4 13.5 27.5 13.5Z" fill="#C6A65B"/>
+                    <path d="M31.5 17L32.3 19.2L34.5 20L32.3 20.8L31.5 23L30.7 20.8L28.5 20L30.7 19.2L31.5 17Z" fill="#F5F3EB"/>
+                </svg>
+                <span class="brand-name">Astro<span>Vaani</span></span>
+            </a>
+
+            <div class="report-top-actions">
+                <button type="button" class="btn btn-secondary btn-sm" id="printReportBtn">Print Report</button>
+                <a href="/index.html" class="btn btn-primary btn-sm">Back to Home</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="report-main">
+        <div class="container">
+            <!-- Loading State -->
+            <div class="report-state-card" id="reportLoading">
+                <div class="cosmic-loader" aria-hidden="true"></div>
+                <h2>Preparing Your Cosmic Reading</h2>
+                <p>Retrieving your saved sample astrology report…</p>
+            </div>
+
+            <!-- Missing / Error State -->
+            <div class="report-state-card" id="reportError" hidden>
+                <div class="error-medallion" aria-hidden="true">✦</div>
+                <h2>Report Not Found</h2>
+                <p id="reportErrorMessage">
+                    We couldn't find a saved report reference in this browser. Claim your free sample report from the home page to view your personalized insights.
+                </p>
+                <a href="/index.html#free-report" class="btn btn-primary">Back to Home</a>
+            </div>
+
+            <!-- Report Content -->
+            <article class="report-shell" id="reportContent" hidden>
+                <!-- Hero Header Card -->
+                <div class="report-hero-card">
+                    <span class="sample-badge">Sample Astrological Interpretation</span>
+
+                    <div class="zodiac-medallion" aria-hidden="true">
+                        <span id="zodiacSymbol">♈</span>
+                    </div>
+
+                    <p class="report-greeting" id="reportGreeting">Namaste, Traveler</p>
+                    <h1 class="report-title">Your Personalized <span id="zodiacName">Zodiac</span> Reading</h1>
+                    <p class="report-subtitle" id="zodiacMetaLine">
+                        Date Range • Element • Ruling Planet
+                    </p>
+
+                    <div class="report-birth-strip">
+                        <div class="birth-meta">
+                            <span class="meta-label">Date of Birth</span>
+                            <span class="meta-value" id="metaDob">—</span>
+                        </div>
+                        <div class="birth-meta">
+                            <span class="meta-label">Time of Birth</span>
+                            <span class="meta-value" id="metaTime">—</span>
+                        </div>
+                        <div class="birth-meta">
+                            <span class="meta-label">Birthplace</span>
+                            <span class="meta-value" id="metaPlace">—</span>
+                        </div>
+                        <div class="birth-meta">
+                            <span class="meta-label">Guidance Focus</span>
+                            <span class="meta-value" id="metaReason">—</span>
+                        </div>
+                    </div>
+
+                    <p class="sample-honesty-note">
+                        <strong>Transparency note:</strong> This sample report uses a date-based Western sun sign match paired with curated interpretive themes. It is <em>not</em> a full sidereal Vedic Janam Kundli (planetary longitudes, ascendant/Lagna, Moon sign, or Nakshatra calculation).
+                    </p>
+                </div>
+
+                <!-- Report Cards Grid -->
+                <div class="report-cards-grid">
+                    <!-- Personality -->
+                    <section class="report-card report-card-wide">
+                        <div class="report-card-head">
+                            <span class="report-card-icon" aria-hidden="true">✦</span>
+                            <h2>Personality Insights</h2>
+                        </div>
+                        <p class="report-card-text" id="personalitySummary"></p>
+                        <div class="traits-list" id="traitsList"></div>
+                    </section>
+
+                    <!-- Lucky Colour & Number -->
+                    <section class="report-card report-lucky-card">
+                        <div class="report-card-head">
+                            <span class="report-card-icon" aria-hidden="true">◈</span>
+                            <h2>Lucky Colour &amp; Number</h2>
+                        </div>
+                        <div class="lucky-grid">
+                            <div class="lucky-item">
+                                <span class="lucky-label">Lucky Colour</span>
+                                <span class="lucky-value" id="luckyColour">—</span>
+                            </div>
+                            <div class="lucky-item">
+                                <span class="lucky-label">Lucky Number</span>
+                                <span class="lucky-value lucky-number" id="luckyNumber">—</span>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Career Tendencies -->
+                    <section class="report-card">
+                        <div class="report-card-head">
+                            <span class="report-card-icon" aria-hidden="true">✧</span>
+                            <h2>Career Tendencies</h2>
+                        </div>
+                        <p class="report-card-text" id="careerTendencies"></p>
+                    </section>
+
+                    <!-- Relationship Tendencies -->
+                    <section class="report-card">
+                        <div class="report-card-head">
+                            <span class="report-card-icon" aria-hidden="true">☽</span>
+                            <h2>Relationship Tendencies</h2>
+                        </div>
+                        <p class="report-card-text" id="relationshipTendencies"></p>
+                    </section>
+
+                    <!-- Selected Guidance Category -->
+                    <section class="report-card report-card-wide report-guidance-card">
+                        <div class="report-card-head">
+                            <span class="report-card-icon" aria-hidden="true">✺</span>
+                            <h2>Guidance for <span id="guidanceCategoryTitle">Your Focus</span></h2>
+                        </div>
+                        <p class="custom-reason-line" id="customReasonLine" hidden>
+                            Your note: <em id="customReasonText"></em>
+                        </p>
+                        <p class="report-card-text" id="guidanceText"></p>
+                    </section>
+
+                    <!-- General Interpretation -->
+                    <section class="report-card report-card-wide">
+                        <div class="report-card-head">
+                            <span class="report-card-icon" aria-hidden="true">☼</span>
+                            <h2>General Astrological Interpretation</h2>
+                        </div>
+                        <p class="report-card-text" id="generalInterpretation"></p>
+                    </section>
+                </div>
+
+                <!-- Report Actions -->
+                <div class="report-footer-actions no-print">
+                    <button type="button" class="btn btn-primary btn-lg" id="printReportBtnBottom">Print Report</button>
+                    <a href="/index.html" class="btn btn-secondary btn-lg">Back to Home</a>
+                </div>
+
+                <!-- Traditional Astrology Disclaimer -->
+                <aside class="report-disclaimer">
+                    <h3>Disclaimer</h3>
+                    <p>
+                        Astrology is a traditional interpretive practice and does not guarantee future events or outcomes. This sample report is offered for personal reflection and informational purposes only and should not replace professional medical, legal, psychological, or financial advice.
+                    </p>
+                </aside>
+            </article>
+        </div>
+    </main>
+
+    <script src="/js/main.js"></script>
+    <script src="/js/report.js"></script>
+</body>
+</html>

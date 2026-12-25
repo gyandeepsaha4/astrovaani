@@ -1,0 +1,25 @@
+{
+  "name": "astrovaani",
+  "version": "1.0.0",
+  "description": "AstroVaani – Vedic Astrology Platform offering a one-time free sample personalized astrology report.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon --watch server.js --watch data/astrology-data.json --ignore data/reports.json --ignore data/contacts.json server.js"
+  },
+  "keywords": [
+    "astrology",
+    "vedic-astrology",
+    "express",
+    "nodejs"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.21.2"
+  },
+  "devDependencies": {
+    "connect-livereload": "^0.6.1",
+    "livereload": "^0.9.3",
+    "nodemon": "^3.1.9"
+  }
+}
