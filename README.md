@@ -10,10 +10,10 @@ AstroVaani is a responsive, dark-cosmic astrology web application built with **H
 - **Responsive Sticky Header**: Custom SVG celestial logo, accessible Services dropdown (desktop & mobile), and mobile hamburger menu.
 - **Hero Celestial Sphere**: Custom vector constellation sphere with orbital rings, zodiac glyphs, twinkling starfield canvas, and subtle floating animation.
 - **Free Astrology Report Form**: Full client-side and server-side validation, country-code phone validation, past-date enforcement, conditional "Other" reason field, consent checkbox, and duplicate-submission guard.
-- **One-Time Free Report Enforcement**: Tracks claimed emails privately on the server (`data/reports.json`). Never exposes existing reports merely by entering an email address.
+- **One-Time Free Report Enforcement**: Tracks claimed emails privately in **Supabase Postgres** (production) or a local JSON file (development). Never exposes existing reports merely by entering an email address.
 - **Returning Report Access**: Stores only a random `reportRef` token in `localStorage` so returning visitors on the same browser can reopen their report safely without storing personal contact details in the browser.
 - **Sample Personalized Report Page**: Printable report displaying Western zodiac sun sign, traits, lucky colour/number, career & relationship tendencies, reason-specific guidance, and clear sample disclaimers.
-- **Contact Form & FAQ Accordion**: Private contact storage (`data/contacts.json`) and smooth accessible accordion.
+- **Contact Form & FAQ Accordion**: Private contact storage (Supabase or local JSON) and smooth accessible accordion.
 - **Accessibility & Motion**: Keyboard-accessible dropdowns/modals, focus indicators, and full `prefers-reduced-motion` support.
 
 ---
@@ -22,6 +22,10 @@ AstroVaani is a responsive, dark-cosmic astrology web application built with **H
 
 ```text
 AstroVaani/
+├── api/
+│   └── index.js            # Vercel serverless entry (re-exports the Express app)
+├── lib/
+│   └── storage.js          # Storage layer: Supabase (prod) or local JSON (dev)
 ├── public/
 │   ├── index.html          # Main landing page & report request form
 │   ├── report.html         # Personalized sample astrology report page
@@ -36,9 +40,13 @@ AstroVaani/
 │       └── icons/
 ├── data/
 │   ├── astrology-data.json # Curated sample zodiac & guidance dataset
-│   ├── reports.json        # Private report submissions (gitignored)
-│   └── contacts.json       # Private contact messages (gitignored)
-├── server.js               # Express backend & live reload setup
+│   ├── reports.json        # Local-dev report submissions (gitignored)
+│   └── contacts.json       # Local-dev contact messages (gitignored)
+├── supabase/
+│   └── schema.sql          # Postgres tables + RLS for production storage
+├── server.js               # Express backend (also exported for Vercel)
+├── vercel.json             # Vercel routing + function config
+├── .env.example            # Documented environment variables (no secrets)
 ├── package.json
 ├── .gitignore
 └── README.md
@@ -82,13 +90,57 @@ npm start
 | `GET` | `/api/health` | Simple server health check |
 | `POST` | `/api/generate-report` | Validates birth details, enforces one report per email, saves privately, and returns `reportRef` + sample report |
 | `GET` | `/api/report/:reportRef` | Retrieves a saved report strictly via its random 32-char hex token (never exposes raw phone/email) |
-| `POST` | `/api/contact` | Validates and stores contact form messages privately in `data/contacts.json` |
+| `POST` | `/api/contact` | Validates and stores contact form messages privately |
+
+---
+
+## Storage
+
+Submissions are stored through a single storage layer (`lib/storage.js`):
+
+- **Production (Vercel)**: Supabase Postgres. Used automatically when `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` are present in the environment.
+- **Local development**: If those variables are not set, the app transparently falls back to the original private JSON files (`data/reports.json`, `data/contacts.json`), so `npm run dev` keeps working with no configuration.
+
+The Supabase service-role key is a **server-only secret**. It is read from the environment on the server and is never sent to the browser or committed to Git.
+
+---
+
+## Deployment (Vercel + Supabase)
+
+### 1. Create the Supabase project and tables
+1. Sign in at [supabase.com](https://supabase.com) and create a new project (note your database password).
+2. Open **SQL Editor → New query**, paste the contents of [`supabase/schema.sql`](supabase/schema.sql), and click **Run**. This creates the `reports` and `contacts` tables with Row Level Security enabled.
+3. Go to **Project Settings → API** and copy:
+   - **Project URL** (e.g. `https://xxxxxxxx.supabase.co`)
+   - **service_role** key (under "Project API keys" — the secret one, *not* the `anon` key)
+
+### 2. Configure environment variables locally (optional, for testing Supabase)
+1. Copy `.env.example` to `.env`.
+2. Fill in `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY`.
+3. Run `npm run dev`. The console should print `Storage: Supabase (production persistent storage)`.
+4. `.env` is gitignored and must never be committed. To return to local-file mode, remove or empty those variables.
+
+### 3. Deploy to Vercel
+1. Push this repository to GitHub (only after you approve the changes).
+2. In [vercel.com](https://vercel.com), click **Add New → Project** and import the repository.
+3. Framework preset: **Other**. Build command: leave empty. Output directory: leave empty (Vercel uses `vercel.json`).
+4. Under **Settings → Environment Variables**, add (for Production, Preview, and Development):
+   - `SUPABASE_URL`
+   - `SUPABASE_SERVICE_ROLE_KEY`
+5. Click **Deploy**. Vercel routes every request to the Express app via `api/index.js`.
+
+### 4. Verify
+- Open `https://<your-app>.vercel.app/api/health` → should return `{"status":"ok","app":"AstroVaani"}`.
+- Submit the report form and confirm the record appears in the Supabase **Table Editor → reports** table.
+- Re-submitting the same email should return `409` ("already claimed").
+
+> The `vercel.json` `includeFiles` option bundles the `public/` folder with the serverless function. The astrology dataset is `require()`-ed so it is bundled automatically.
 
 ---
 
 ## Privacy & Prototype Limitations
 
-- **Private Data Storage**: `data/reports.json` and `data/contacts.json` live outside `public/` and are excluded in `.gitignore` so personal details are never served statically or committed to Git.
+- **Private Data Storage**: In production, submissions live in a private Supabase Postgres database protected by Row Level Security (no public policies). In local development they live in `data/reports.json` / `data/contacts.json`, which are outside `public/` and gitignored, so personal details are never served statically or committed to Git.
 - **Email Identity Check**: The prototype uses the submitted email address to limit free reports to one per identity. This does not prevent a user from submitting multiple different email addresses.
 - **Local Reference Token**: Returning visitors reopen their report using a random `reportRef` token stored in `localStorage`. Clearing browser storage or switching devices will hide the quick link; for privacy, reports are never revealed just by entering an email address.
 - **Sample Interpretation vs. Vedic Kundli**: Generated reports match the user's birth date to a **Western zodiac sun sign** and predefined guidance themes. They are clearly labeled as sample interpretations and are **not** accurate sidereal Vedic Janam Kundli calculations (planetary longitudes, Lagna, Moon sign, or Nakshatra). Dedicated astrology calculation libraries/APIs can be integrated later.

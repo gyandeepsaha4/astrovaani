@@ -1,18 +1,26 @@
+// Load local .env (no-op on Vercel, where env vars are injected for you).
+// Must run before ./lib/storage so Supabase credentials are available.
+try {
+    require('dotenv').config();
+} catch (err) {
+    // dotenv is optional; environment variables may already be provided.
+}
+
 const express = require('express');
 const path = require('path');
-const fs = require('fs');
 const crypto = require('crypto');
+
+const storage = require('./lib/storage');
+// Curated static dataset: required (not read via fs) so it is bundled
+// automatically into the Vercel serverless function.
+const astrologyData = require('./data/astrology-data.json');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 const isDev = process.env.NODE_ENV !== 'production';
 
-// Paths (data directory is intentionally outside /public so submissions stay private)
+// Only the public folder is served statically; submissions are never exposed.
 const PUBLIC_DIR = path.join(__dirname, 'public');
-const DATA_DIR = path.join(__dirname, 'data');
-const ASTROLOGY_DATA_PATH = path.join(DATA_DIR, 'astrology-data.json');
-const REPORTS_PATH = path.join(DATA_DIR, 'reports.json');
-const CONTACTS_PATH = path.join(DATA_DIR, 'contacts.json');
 
 // Enable browser live reload during local development
 if (isDev) {
@@ -51,37 +59,6 @@ app.use((req, res, next) => {
 
 // Serve ONLY the public folder (never expose /data)
 app.use(express.static(PUBLIC_DIR));
-
-// Ensure private data files exist
-function ensureDataFiles() {
-    if (!fs.existsSync(DATA_DIR)) {
-        fs.mkdirSync(DATA_DIR, { recursive: true });
-    }
-    if (!fs.existsSync(REPORTS_PATH)) {
-        fs.writeFileSync(REPORTS_PATH, '[]', 'utf8');
-    }
-    if (!fs.existsSync(CONTACTS_PATH)) {
-        fs.writeFileSync(CONTACTS_PATH, '[]', 'utf8');
-    }
-}
-
-ensureDataFiles();
-
-// Helper to safely read a JSON file
-function readJsonFile(filePath, fallback = []) {
-    try {
-        const raw = fs.readFileSync(filePath, 'utf8').trim();
-        return raw ? JSON.parse(raw) : fallback;
-    } catch (err) {
-        console.error(`Error reading ${path.basename(filePath)}:`, err.message);
-        return fallback;
-    }
-}
-
-// Helper to safely write a JSON file
-function writeJsonFile(filePath, data) {
-    fs.writeFileSync(filePath, JSON.stringify(data, null, 2), 'utf8');
-}
 
 // Sanitize plain text strings (remove control chars and trim)
 function sanitizeText(value, maxLength = 200) {
@@ -184,7 +161,7 @@ app.get('/api/health', (req, res) => {
 
 // POST /api/generate-report
 // Validates user details, enforces one-time free report per email, and stores submission privately.
-app.post('/api/generate-report', (req, res) => {
+app.post('/api/generate-report', async (req, res) => {
     const body = req.body || {};
 
     const fullName = sanitizeText(body.fullName, 100);
@@ -235,12 +212,18 @@ app.post('/api/generate-report', (req, res) => {
         });
     }
 
-    // Load existing private reports
-    const reports = readJsonFile(REPORTS_PATH, []);
-
     // One-time free report check (email is the prototype identity key)
     // NOTE: We intentionally do NOT return the existing report to someone who only enters the email.
-    const existing = reports.find((item) => item.email === email);
+    let existing;
+    try {
+        existing = await storage.findReportByEmail(email);
+    } catch (err) {
+        console.error('Error checking existing report:', err.message);
+        return res.status(500).json({
+            success: false,
+            message: 'Unable to process your request right now. Please try again shortly.'
+        });
+    }
     if (existing) {
         return res.status(409).json({
             success: false,
@@ -250,8 +233,7 @@ app.post('/api/generate-report', (req, res) => {
         });
     }
 
-    // Load astrology dataset and match sign + guidance
-    const astrologyData = readJsonFile(ASTROLOGY_DATA_PATH, null);
+    // Match sign + guidance from the bundled astrology dataset
     if (!astrologyData || !Array.isArray(astrologyData.zodiacSigns)) {
         return res.status(500).json({
             success: false,
@@ -293,8 +275,23 @@ app.post('/api/generate-report', (req, res) => {
         }
     };
 
-    reports.push(newRecord);
-    writeJsonFile(REPORTS_PATH, reports);
+    try {
+        await storage.createReport(newRecord);
+    } catch (err) {
+        if (err.code === 'DUPLICATE_EMAIL') {
+            return res.status(409).json({
+                success: false,
+                code: 'ALREADY_CLAIMED',
+                message:
+                    'A free sample report has already been claimed with this email address. For your privacy, existing reports cannot be retrieved solely by entering an email. If you generated it on this browser, use the "View My Saved Report" link above.'
+            });
+        }
+        console.error('Error saving report:', err.message);
+        return res.status(500).json({
+            success: false,
+            message: 'Unable to save your report right now. Please try again shortly.'
+        });
+    }
 
     return res.status(201).json({
         success: true,
@@ -306,7 +303,7 @@ app.post('/api/generate-report', (req, res) => {
 
 // GET /api/report/:reportRef
 // Retrieves a previously generated report ONLY via its random reportRef token (never by email).
-app.get('/api/report/:reportRef', (req, res) => {
+app.get('/api/report/:reportRef', async (req, res) => {
     const reportRef = sanitizeText(req.params.reportRef, 64);
 
     if (!/^[a-f0-9]{32}$/.test(reportRef)) {
@@ -316,8 +313,16 @@ app.get('/api/report/:reportRef', (req, res) => {
         });
     }
 
-    const reports = readJsonFile(REPORTS_PATH, []);
-    const record = reports.find((item) => item.reportRef === reportRef);
+    let record;
+    try {
+        record = await storage.findReportByRef(reportRef);
+    } catch (err) {
+        console.error('Error loading report:', err.message);
+        return res.status(500).json({
+            success: false,
+            message: 'Unable to load the report right now. Please try again shortly.'
+        });
+    }
 
     if (!record) {
         return res.status(404).json({
@@ -333,8 +338,8 @@ app.get('/api/report/:reportRef', (req, res) => {
 });
 
 // POST /api/contact
-// Validates and stores contact form messages privately in data/contacts.json
-app.post('/api/contact', (req, res) => {
+// Validates and stores contact form messages privately.
+app.post('/api/contact', async (req, res) => {
     const body = req.body || {};
 
     const name = sanitizeText(body.name, 100);
@@ -361,16 +366,21 @@ app.post('/api/contact', (req, res) => {
         });
     }
 
-    const contacts = readJsonFile(CONTACTS_PATH, []);
-    contacts.push({
-        id: crypto.randomBytes(8).toString('hex'),
-        createdAt: new Date().toISOString(),
-        name,
-        email,
-        message
-    });
-
-    writeJsonFile(CONTACTS_PATH, contacts);
+    try {
+        await storage.createContact({
+            id: crypto.randomBytes(8).toString('hex'),
+            createdAt: new Date().toISOString(),
+            name,
+            email,
+            message
+        });
+    } catch (err) {
+        console.error('Error saving contact message:', err.message);
+        return res.status(500).json({
+            success: false,
+            message: 'Unable to send your message right now. Please try again shortly.'
+        });
+    }
 
     return res.status(201).json({
         success: true,
@@ -401,9 +411,16 @@ app.use((err, req, res, next) => {
     });
 });
 
-app.listen(PORT, () => {
-    console.log(`AstroVaani server running at http://localhost:${PORT}`);
-    if (isDev) {
-        console.log('Live reload is active for files inside /public.');
-    }
-});
+// Start a local HTTP server only when this file is run directly (npm start /
+// npm run dev). On Vercel the app is imported and invoked as a serverless
+// handler, so listening must be skipped there.
+if (require.main === module) {
+    app.listen(PORT, () => {
+        console.log(`AstroVaani server running at http://localhost:${PORT}`);
+        if (isDev) {
+            console.log('Live reload is active for files inside /public.');
+        }
+    });
+}
+
+module.exports = app;

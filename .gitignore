@@ -4,10 +4,14 @@ node_modules/
 # Environment variables
 .env
 .env.*
+!.env.example
 
 # Private user submission data (never commit personal information)
 data/reports.json
 data/contacts.json
+
+# Vercel
+.vercel
 
 # OS and editor files
 .DS_Store

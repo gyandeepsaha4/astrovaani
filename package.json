@@ -5,7 +5,7 @@
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "dev": "nodemon --watch server.js --watch data/astrology-data.json --ignore data/reports.json --ignore data/contacts.json server.js"
+    "dev": "nodemon --watch server.js --watch lib --watch api --watch data/astrology-data.json --ignore data/reports.json --ignore data/contacts.json server.js"
   },
   "keywords": [
     "astrology",
@@ -14,7 +14,12 @@
     "nodejs"
   ],
   "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
   "dependencies": {
+    "@supabase/supabase-js": "^2.45.4",
+    "dotenv": "^16.4.5",
     "express": "^4.21.2"
   },
   "devDependencies": {
