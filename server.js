@@ -11,6 +11,7 @@ const path = require('path');
 const crypto = require('crypto');
 
 const storage = require('./lib/storage');
+const { createRateLimiter } = require('./lib/rate-limit');
 // Curated static dataset: required (not read via fs) so it is bundled
 // automatically into the Vercel serverless function.
 const astrologyData = require('./data/astrology-data.json');
@@ -18,6 +19,10 @@ const astrologyData = require('./data/astrology-data.json');
 const app = express();
 const PORT = process.env.PORT || 3000;
 const isDev = process.env.NODE_ENV !== 'production';
+
+// Vercel forwards the client address through one trusted proxy. Local requests
+// use the socket address directly and do not trust caller-supplied X-Forwarded-For.
+if (process.env.VERCEL) app.set('trust proxy', 1);
 
 // Only the public folder is served statically; submissions are never exposed.
 const PUBLIC_DIR = path.join(__dirname, 'public');
@@ -46,9 +51,6 @@ if (isDev) {
     }
 }
 
-// Middleware to parse JSON requests safely
-app.use(express.json({ limit: '100kb' }));
-
 // Security headers (lightweight, beginner-friendly defaults)
 app.use((req, res, next) => {
     res.setHeader('X-Content-Type-Options', 'nosniff');
@@ -59,6 +61,25 @@ app.use((req, res, next) => {
 
 // Serve ONLY the public folder (never expose /data)
 app.use(express.static(PUBLIC_DIR));
+
+const reportSubmissionLimit = createRateLimiter({
+    limit: 5,
+    windowMs: 15 * 60 * 1000,
+    message: 'Too many report requests. Please wait a little before trying again.'
+});
+const contactSubmissionLimit = createRateLimiter({
+    limit: 10,
+    windowMs: 15 * 60 * 1000,
+    message: 'Too many contact messages. Please wait a little before trying again.'
+});
+
+// Run limits before JSON parsing so repeated requests do not keep consuming
+// parser work. The next middleware parses accepted request bodies.
+app.post('/api/generate-report', reportSubmissionLimit);
+app.post('/api/contact', contactSubmissionLimit);
+
+// Middleware to parse accepted JSON requests safely
+app.use(express.json({ limit: '100kb' }));
 
 // Sanitize plain text strings (remove control chars and trim)
 function sanitizeText(value, maxLength = 200) {
@@ -155,13 +176,15 @@ function buildPublicReport(record) {
 }
 
 // Health check endpoint (also tells the frontend whether storage is configured)
-app.get('/api/health', (req, res) => {
+app.get('/api/health', async (req, res) => {
+    const storageHealthy = await storage.checkHealth();
     res.json({
         status: 'ok',
         app: 'AstroVaani',
         storage: {
             mode: storage.mode,
-            enabled: storage.isEnabled
+            enabled: storageHealthy,
+            healthy: storageHealthy
         }
     });
 });

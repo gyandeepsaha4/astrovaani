@@ -11,13 +11,16 @@ document.addEventListener('DOMContentLoaded', () => {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let prefersReducedMotion = motionPreference.matches;
 
     let width = 0;
     let height = 0;
     let radius = 0;
     let dpr = 1;
     let animId = null;
+    let isInView = false;
+    let isPageVisible = !document.hidden;
 
     // Rotation state (slow continuous spin + subtle pointer tilt)
     let rotY = 0.35;
@@ -445,9 +448,27 @@ document.addEventListener('DOMContentLoaded', () => {
             ctx.fill();
         }
 
-        if (!prefersReducedMotion) {
+        if (!prefersReducedMotion && isInView && isPageVisible) {
             rotY += 0.0022;
             animId = window.requestAnimationFrame(render);
+        } else {
+            animId = null;
+        }
+    }
+
+    function stopAnimation() {
+        if (animId !== null) {
+            window.cancelAnimationFrame(animId);
+            animId = null;
+        }
+    }
+
+    function updateAnimation() {
+        if (prefersReducedMotion || !isInView || !isPageVisible) {
+            stopAnimation();
+            if (isInView && isPageVisible) render();
+        } else if (animId === null) {
+            render();
         }
     }
 
@@ -469,14 +490,38 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     resize();
-    render();
+
+    const visibilityObserver = 'IntersectionObserver' in window
+        ? new IntersectionObserver((entries) => {
+            isInView = entries.some((entry) => entry.isIntersecting);
+            updateAnimation();
+        }, { threshold: 0.01 })
+        : null;
+
+    if (visibilityObserver) {
+        visibilityObserver.observe(canvas);
+    } else {
+        isInView = true;
+        updateAnimation();
+    }
+
+    motionPreference.addEventListener('change', (event) => {
+        prefersReducedMotion = event.matches;
+        updateAnimation();
+    });
+
+    document.addEventListener('visibilitychange', () => {
+        isPageVisible = !document.hidden;
+        updateAnimation();
+    });
 
     window.addEventListener('resize', () => {
         resize();
-        if (prefersReducedMotion) render();
+        if (prefersReducedMotion && isInView && isPageVisible) render();
     });
 
     window.addEventListener('beforeunload', () => {
-        if (animId) window.cancelAnimationFrame(animId);
+        stopAnimation();
+        if (visibilityObserver) visibilityObserver.disconnect();
     });
 });

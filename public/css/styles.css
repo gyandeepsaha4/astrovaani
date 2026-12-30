@@ -103,7 +103,7 @@ code {
     height: 100%;
     pointer-events: none;
     z-index: 0;
-    opacity: 0.72;
+    opacity: 0.42;
 }
 
 main,
@@ -180,7 +180,7 @@ h1, h2, h3, h4 {
     border-radius: var(--radius-sm);
     border: 1px solid transparent;
     cursor: pointer;
-    transition: transform var(--transition), background-color var(--transition), color var(--transition), border-color var(--transition), box-shadow var(--transition);
+    transition: transform 150ms ease-out, background-color 150ms ease, color 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
     white-space: nowrap;
 }
 
@@ -191,11 +191,19 @@ h1, h2, h3, h4 {
     font-weight: 600;
 }
 
-.btn-primary:hover {
-    background-color: var(--gold-hover);
-    border-color: var(--gold-hover);
-    transform: translateY(-2px);
-    box-shadow: 0 10px 28px rgba(198, 166, 91, 0.24);
+@media (prefers-reduced-motion: no-preference) {
+    .btn:not(:disabled):active {
+        transform: scale(0.96);
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+    .btn-primary:not(:disabled):hover {
+        background-color: var(--gold-hover);
+        border-color: var(--gold-hover);
+        transform: translateY(-2px);
+        box-shadow: 0 8px 24px rgba(198, 166, 91, 0.28), 0 0 20px rgba(229, 199, 127, 0.2);
+    }
 }
 
 .btn-secondary {
@@ -670,12 +678,6 @@ h1, h2, h3, h4 {
     transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
 }
 
-.step-card:hover {
-    transform: translateY(-6px);
-    border-color: var(--gold-border-soft);
-    box-shadow: var(--shadow-soft);
-}
-
 .step-number {
     position: absolute;
     top: 22px;
@@ -730,11 +732,34 @@ h1, h2, h3, h4 {
     transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
 }
 
-.service-card:hover,
 .service-card.is-highlighted {
     transform: translateY(-6px);
     border-color: var(--primary-gold);
     box-shadow: var(--shadow-soft);
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+    .step-card,
+    .service-card,
+    .report-card {
+        transition: transform 150ms cubic-bezier(0.23, 1, 0.32, 1), border-color 180ms ease, box-shadow 180ms ease;
+    }
+
+    .step-card:hover,
+    .service-card:hover,
+    .report-card:hover {
+        transform: perspective(900px) translateY(-4px) rotateX(1deg) rotateY(-1deg);
+        border-color: var(--gold-border-strong);
+        box-shadow: 0 18px 42px rgba(3, 6, 18, 0.42), 0 0 20px rgba(198, 166, 91, 0.08);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) and (hover: hover) and (pointer: fine) {
+    .btn-primary:not(:disabled):hover {
+        background-color: var(--gold-hover);
+        border-color: var(--gold-hover);
+        box-shadow: 0 8px 24px rgba(198, 166, 91, 0.28), 0 0 20px rgba(229, 199, 127, 0.2);
+    }
 }
 
 .service-card .card-text {
@@ -1654,7 +1679,7 @@ input[type="time"]::-webkit-calendar-picker-indicator {
 .reveal {
     opacity: 0;
     transform: translateY(20px);
-    transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: opacity 300ms cubic-bezier(0.23, 1, 0.32, 1), transform 300ms cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 .reveal.is-visible {
@@ -1834,6 +1859,7 @@ input[type="time"]::-webkit-calendar-picker-indicator {
     .reveal {
         opacity: 1;
         transform: none;
+        transition: opacity 150ms ease-out;
     }
 }
 

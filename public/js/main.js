@@ -18,17 +18,21 @@ function initStarfield() {
     const canvas = document.getElementById('starfield');
     if (!canvas) return;
 
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let prefersReducedMotion = motionPreference.matches;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
     let stars = [];
     let animationId = null;
+    let isPageVisible = !document.hidden;
+    let shootingStar = null;
+    let nextShootingStarAt = performance.now() + 6000;
 
     function resize() {
         canvas.width = window.innerWidth;
         canvas.height = window.innerHeight;
-        const count = Math.min(110, Math.floor((canvas.width * canvas.height) / 14000));
+        const count = Math.min(55, Math.floor((canvas.width * canvas.height) / 28000));
         stars = Array.from({ length: count }, () => ({
             x: Math.random() * canvas.width,
             y: Math.random() * canvas.height,
@@ -57,27 +61,91 @@ function initStarfield() {
                 : `rgba(245, 243, 235, ${Math.max(0.08, Math.min(0.9, alpha))})`;
             ctx.fill();
         }
-        if (!staticFrame) {
+        if (!staticFrame && !prefersReducedMotion && isPageVisible) {
+            const now = performance.now();
+            if (!shootingStar && now >= nextShootingStarAt) {
+                shootingStar = {
+                    x: Math.random() * canvas.width * 0.68 + canvas.width * 0.12,
+                    y: Math.random() * canvas.height * 0.36,
+                    vx: 300 + Math.random() * 80,
+                    vy: 150 + Math.random() * 50,
+                    startedAt: now,
+                    duration: 560
+                };
+            }
+            if (shootingStar) {
+                const elapsed = now - shootingStar.startedAt;
+                const progress = Math.min(1, elapsed / shootingStar.duration);
+                const x = shootingStar.x + shootingStar.vx * elapsed / 1000;
+                const y = shootingStar.y + shootingStar.vy * elapsed / 1000;
+                const alpha = Math.sin(progress * Math.PI) * 0.7;
+                const trail = ctx.createLinearGradient(
+                    x - shootingStar.vx * 0.13,
+                    y - shootingStar.vy * 0.13,
+                    x,
+                    y
+                );
+                trail.addColorStop(0, 'rgba(229, 199, 127, 0)');
+                trail.addColorStop(1, `rgba(255, 242, 207, ${alpha})`);
+                ctx.save();
+                ctx.strokeStyle = trail;
+                ctx.lineWidth = 1.2;
+                ctx.beginPath();
+                ctx.moveTo(x - shootingStar.vx * 0.13, y - shootingStar.vy * 0.13);
+                ctx.lineTo(x, y);
+                ctx.stroke();
+                ctx.restore();
+                if (progress >= 1) {
+                    shootingStar = null;
+                    nextShootingStarAt = now + 7000 + Math.random() * 7000;
+                }
+            }
+        }
+        if (!staticFrame && !prefersReducedMotion && isPageVisible) {
             animationId = window.requestAnimationFrame(() => draw(false));
+        } else {
+            animationId = null;
+        }
+    }
+
+    function stopAnimation() {
+        if (animationId !== null) {
+            window.cancelAnimationFrame(animationId);
+            animationId = null;
+        }
+    }
+
+    function updateAnimation() {
+        if (prefersReducedMotion || !isPageVisible) {
+            stopAnimation();
+            shootingStar = null;
+            nextShootingStarAt = performance.now() + 7000;
+            draw(true);
+        } else if (animationId === null) {
+            draw(false);
         }
     }
 
     resize();
-    if (prefersReducedMotion) {
-        draw(true);
-    } else {
-        draw(false);
-    }
+    updateAnimation();
+
+    motionPreference.addEventListener('change', (event) => {
+        prefersReducedMotion = event.matches;
+        updateAnimation();
+    });
+
+    document.addEventListener('visibilitychange', () => {
+        isPageVisible = !document.hidden;
+        updateAnimation();
+    });
 
     window.addEventListener('resize', () => {
         resize();
-        if (prefersReducedMotion) {
-            draw(true);
-        }
+        if (prefersReducedMotion || !isPageVisible) draw(true);
     });
 
     window.addEventListener('beforeunload', () => {
-        if (animationId) window.cancelAnimationFrame(animationId);
+        stopAnimation();
     });
 }
 
@@ -340,8 +408,8 @@ function initScrollReveal() {
     const elements = document.querySelectorAll('.reveal');
     if (elements.length === 0) return;
 
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+    const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (motionPreference.matches || !('IntersectionObserver' in window)) {
         elements.forEach((el) => el.classList.add('is-visible'));
         return;
     }
@@ -359,6 +427,15 @@ function initScrollReveal() {
     );
 
     elements.forEach((el) => observer.observe(el));
+
+    motionPreference.addEventListener('change', (event) => {
+        if (event.matches) {
+            elements.forEach((el) => {
+                el.classList.add('is-visible');
+                observer.unobserve(el);
+            });
+        }
+    });
 }
 
 function initCurrentYear() {
